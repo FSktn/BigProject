@@ -80,6 +80,20 @@ test("genereert na elke complete ronde automatisch de volgende", () => {
   assert.equal(wedstrijdenVan(staat.toernooi, "B", 2).length, 0);
 });
 
+test("herberekent latere rondes als een uitslag wordt gewijzigd", () => {
+  const staat = gestartToernooi();
+  speelRonde(staat, "A", 1);
+  const sleutel = (w) => [...w.teamA, ...w.teamB].sort().join("-");
+  const voor = wedstrijdenVan(staat.toernooi, "A", 2).map(sleutel).join("|");
+
+  const eerste = wedstrijdenVan(staat.toernooi, "A", 1).find((w) => w.baan === 1);
+  registreerUitslag(staat, eerste.id, eerste.scoreB, eerste.scoreA);
+
+  const na = wedstrijdenVan(staat.toernooi, "A", 2).map(sleutel).join("|");
+  assert.notEqual(na, voor);
+  assert.equal(wedstrijdenVan(staat.toernooi, "A", 3).length, 0);
+});
+
 test("speelt het volledige toernooi uit tot 72 wedstrijden", () => {
   const staat = gestartToernooi();
   speelHeleToernooi(staat);
