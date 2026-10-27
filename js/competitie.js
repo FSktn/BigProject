@@ -34,6 +34,12 @@ export function wedstrijdenVan(toernooi, groep, ronde) {
   return toernooi.wedstrijden.filter((w) => w.groep === groep && w.ronde === ronde);
 }
 
+export function verwijderRondesNa(toernooi, groep, ronde) {
+  toernooi.wedstrijden = toernooi.wedstrijden.filter(
+    (w) => !(w.groep === groep && w.ronde > ronde)
+  );
+}
+
 export function isRondeCompleet(toernooi, groep, ronde) {
   const wedstrijden = wedstrijdenVan(toernooi, groep, ronde);
   return wedstrijden.length > 0 && wedstrijden.every((w) => w.scoreA !== null && w.scoreB !== null);
@@ -128,9 +134,13 @@ export function registreerUitslag(staat, wedstrijdId, scoreA, scoreB) {
   if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0)
     return { ok: false, fout: "Vul geldige scores in." };
   if (a === b) return { ok: false, fout: "Een wedstrijd kan niet gelijk eindigen." };
+  if (wedstrijd.scoreA === a && wedstrijd.scoreB === b) return { ok: true, wedstrijd };
 
   wedstrijd.scoreA = a;
   wedstrijd.scoreB = b;
+
+  verwijderRondesNa(toernooi, wedstrijd.groep, wedstrijd.ronde);
+  toernooi.finale = null;
 
   if (isRondeCompleet(toernooi, wedstrijd.groep, wedstrijd.ronde)) {
     genereerVolgendeRonde(toernooi, wedstrijd.groep);
