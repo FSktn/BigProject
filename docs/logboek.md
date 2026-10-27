@@ -1,0 +1,55 @@
+# Logboek - King of the Court
+
+Overzicht van de werkzaamheden per dag. Status: (done), (in progress) of (pending).
+
+## Fase 1 - Onderzoek
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 23-02-2026 | Briefing gelezen en links naar het spelformaat bekeken | Overzicht van de spelregels | (done) |
+| 24-02-2026 | Doelgroep en functionele eisen uitgewerkt | Concept functioneel ontwerp | (done) |
+| 25-02-2026 | Regel voor baanrotatie uitgewerkt: winnaar een baan op, verliezer een baan terug | Schema voor de rotatie | (done) |
+| 26-02-2026 | Technische keuzes gemaakt: statische webapp, geen server, localStorage | Concept technisch ontwerp | (done) |
+| 27-02-2026 | Planning in fasen opgesteld | Projectplan | (done) |
+
+## Fase 2 - Prototyping
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 02-03-2026 | Schermen geschetst: inschrijven, deelnemers, loting, spelen, schema, finale | Wireframes | (done) |
+| 04-03-2026 | Flow van inschrijving tot finale doorlopen | Feedback op de flow | (done) |
+| 06-03-2026 | Prototype gepresenteerd | Feedback van opdrachtgever verwerkt | (done) |
+
+## Fase 3 - Creatie
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 10-03-2026 | Projectstructuur en spelersmodel opgezet | Werkende basis en opslag | (done) |
+| 12-03-2026 | Loting gebouwd: groepen, teams en baanverdeling | Automatische loting | (done) |
+| 16-03-2026 | Wedstrijdschema en baanrotatie gebouwd | Werkende rotatie | (done) |
+| 19-03-2026 | Uitslagen, klassement en finale-bepaling toegevoegd | Complete competitie | (done) |
+| 24-03-2026 | Interface gebouwd voor alle schermen | Werkende app | (done) |
+| 27-03-2026 | Tests geschreven voor de kernlogica en de schermen | 22 groene tests | (done) |
+| 01-04-2026 | Uitgebreid getest met een volledig gevuld deelnemersveld | Bevindingen verwerkt | (done) |
+
+## Fase 4 - Implementatie
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 07-04-2026 | App getest op een telefoonscherm en laatste punten opgelost | Eindproduct | (done) |
+| 09-04-2026 | Documentatie afgerond | Projectplan, ontwerp en logboek | (done) |
+| 10-04-2026 | Eindproduct gepresenteerd | Presentatie app | (done) |
+
+## Fase 5 - Recap
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 14-04-2026 | Teruggekeken op het project en verbeterpunten genoteerd | Evaluatieverslag | (in progress) |
+| 17-04-2026 | Feedback van docent en opdrachtgever verwerkt | Definitief evaluatieverslag | (pending) |
+
+## Verbeterpunten voor een volgende versie
+
+- Accounts voor spelers, zodat het schema ook op hun eigen telefoon terug te vinden is.
+- Pushmeldingen wanneer een speler bijna aan de beurt is.
+- Meerdere toernooien naast elkaar beheren.
+- Uitgebreidere statistieken per speler.
