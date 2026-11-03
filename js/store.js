@@ -115,19 +115,22 @@ export function laden(opslag) {
 
 export function maakDemoSpelers(aantal = CONFIG.maxSpelers) {
   const namen = [
-    "Sanne", "Daan", "Emma", "Lucas", "Julia", "Bram", "Lotte", "Thijs",
-    "Fleur", "Ruben", "Anna", "Milan", "Eva", "Jesse", "Tess", "Noah",
-    "Sara", "Levi", "Mila", "Finn", "Zoë", "Max", "Nina", "Boaz",
-    "Yara", "Sam", "Femke", "Luuk", "Iris", "Tim", "Nora", "Jens",
-    "Roos", "Stijn", "Sofia", "Tijn", "Meike", "Raf", "Lisa", "Dean",
-    "Cato", "Pieter", "Vera", "Gijs", "Nina B.", "Tom", "Suus", "Kees",
-    "Ans", "Wout",
+    "Sanne de Vries", "Daan Bakker", "Emma Visser", "Lucas Smit", "Julia Meijer",
+    "Bram de Boer", "Lotte Jansen", "Thijs Mulder", "Fleur Bos", "Ruben Vos",
+    "Anna Peters", "Milan Hendriks", "Eva Dekker", "Jesse Brouwer", "Tess Dijkstra",
+    "Noah van Leeuwen", "Sara Vermeer", "Levi Kok", "Mila Prins", "Finn Huisman",
+    "Zoë Kramer", "Max Willems", "Nina Bakker", "Boaz Visser", "Yara Smit",
+    "Sam de Graaf", "Femke Meijer", "Luuk Bos", "Iris Vos", "Tim Jansen",
+    "Nora Mulder", "Jens Dekker", "Roos Peters", "Stijn Hendriks", "Sofia Brouwer",
+    "Tijn Dijkstra", "Meike van Leeuwen", "Raf Vermeer", "Lisa Kok", "Dean Prins",
+    "Cato Huisman", "Pieter Kramer", "Vera Willems", "Gijs Bakker", "Nina Vos",
+    "Tom de Boer", "Suus Meijer", "Kees Jansen", "Ans Smit", "Wout Bos",
   ];
   const geslachten = ["m", "v", "v", "m"];
   const spelers = [];
   for (let i = 0; i < aantal; i++) {
     spelers.push({
-      naam: `${namen[i % namen.length]} ${String.fromCharCode(65 + (i % 26))}`,
+      naam: namen[i % namen.length],
       leeftijd: 18 + (i * 7) % 45,
       geslacht: geslachten[i % geslachten.length],
       niveau: (i % 5) + 1,
