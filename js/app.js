@@ -27,8 +27,14 @@ import {
   finaletijd,
   schemaVoorSpeler,
 } from "./competitie.js";
+import * as api from "./api.js";
+
+const isBrowser = typeof window !== "undefined";
 
 let staat = laden();
+let gebruiker = null;
+let online = false;
+let syncTimer = null;
 let tab = "inschrijven";
 let gekozenSpelerId = null;
 let melding = null;
@@ -64,6 +70,20 @@ function groepVan(id) {
 
 function bewaar() {
   opslaan(staat);
+  planServerSync();
+}
+
+function planServerSync() {
+  if (!isBrowser || !online) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      await api.bewaarStaat(staat);
+    } catch (fout) {
+      zetMelding(`Niet op de server opgeslagen: ${fout.message}`, "fout");
+      render();
+    }
+  }, 400);
 }
 
 function zetMelding(tekst, type = "ok") {
@@ -402,10 +422,24 @@ const views = {
   finale: viewFinale,
 };
 
+function accountHtml() {
+  if (!gebruiker) return "";
+  const rol = gebruiker.rol === "admin" ? "Beheerder" : "Speler";
+  return `
+    <span class="account-naam">${esc(gebruiker.gebruikersnaam)}</span>
+    <span class="account-rol">${rol}</span>
+    <button type="button" data-action="uitloggen">Uitloggen</button>
+  `;
+}
+
 function render() {
   document.querySelectorAll("#tabs button").forEach((knop) => {
     knop.classList.toggle("active", knop.dataset.tab === tab);
   });
+
+  const account = document.getElementById("account");
+  if (account) account.innerHTML = accountHtml();
+
   app.innerHTML = views[tab]();
 }
 
@@ -468,6 +502,14 @@ app.addEventListener("click", (event) => {
   if (!knop) return;
   const actie = knop.dataset.action;
 
+  if (actie === "uitloggen") {
+    api
+      .uitloggen()
+      .catch(() => {})
+      .finally(() => window.location.replace("login.html"));
+    return;
+  }
+
   if (actie === "verwijder") {
     verwijderSpeler(staat, Number(knop.dataset.id));
     zetMelding("Deelnemer verwijderd. Een reserve schuift automatisch door.");
@@ -519,3 +561,36 @@ app.addEventListener("click", (event) => {
 });
 
 render();
+
+function normaliseerStaat(waarde) {
+  return {
+    spelers: Array.isArray(waarde.spelers) ? waarde.spelers : [],
+    toernooi: waarde.toernooi ?? null,
+    volgendeId: waarde.volgendeId ?? (waarde.spelers?.length ?? 0) + 1,
+  };
+}
+
+async function startSessie() {
+  try {
+    const { gebruiker: ingelogde } = await api.huidigeGebruiker();
+    gebruiker = ingelogde;
+
+    const { staat: serverStaat } = await api.haalStaat();
+    if (serverStaat) {
+      staat = normaliseerStaat(serverStaat);
+      opslaan(staat);
+    }
+
+    online = true;
+  } catch (fout) {
+    if (fout.status === 401) {
+      window.location.replace("login.html");
+      return;
+    }
+    zetMelding("De server is niet bereikbaar. Je werkt nu alleen lokaal.", "fout");
+  }
+
+  render();
+}
+
+if (isBrowser) startSessie();
