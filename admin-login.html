@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beheer | King of the Court</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-pagina beheer-pagina">
+    <main class="auth-kaart beheer-kaart">
+        <p class="beheer-label">Beheeromgeving</p>
+        <h1>King of the Court</h1>
+        <p class="sub">Deze omgeving is alleen voor de organisatie.</p>
+
+        <p id="auth-melding" class="melding fout" hidden></p>
+
+        <form id="beheer-form">
+            <label>
+                Gebruikersnaam
+                <input name="gebruikersnaam" required autocapitalize="none"
+                       autocomplete="username" spellcheck="false">
+            </label>
+            <label>
+                Wachtwoord
+                <input name="wachtwoord" type="password" required autocomplete="current-password">
+            </label>
+            <button type="submit" id="beheer-knop">Inloggen als beheerder</button>
+        </form>
+
+        <p class="auth-hint">
+            <a href="login.html">Terug naar de spelerslogin</a>
+        </p>
+    </main>
+    <script type="module" src="js/admin-login.js"></script>
+</body>
+</html>

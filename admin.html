@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beheer | King of the Court</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="beheer-dashboard">
+    <header class="topbar beheer-topbar">
+        <div class="topbar-rij">
+            <div>
+                <p class="beheer-label">Beheeromgeving</p>
+                <h1>King of the Court</h1>
+                <p class="sub">Accounts en toernooien in één overzicht</p>
+            </div>
+            <div class="account">
+                <span class="account-naam" id="beheer-naam"></span>
+                <span class="account-rol">Beheerder</span>
+                <a class="account-link" href="/">Naar de app</a>
+                <button type="button" id="uitlog-knop">Uitloggen</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="beheer">
+        <p class="melding">Bezig met laden...</p>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -48,3 +48,25 @@ export function haalStaat() {
 export function bewaarStaat(staat) {
   return verzoek("/staat", { method: "PUT", body: { staat } });
 }
+
+export function adminLogin(gebruikersnaam, wachtwoord) {
+  return verzoek("/auth/admin-login", {
+    method: "POST",
+    body: { gebruikersnaam, wachtwoord },
+  });
+}
+
+export function wijzigWachtwoord(huidigWachtwoord, nieuwWachtwoord) {
+  return verzoek("/auth/wachtwoord", {
+    method: "PUT",
+    body: { huidigWachtwoord, nieuwWachtwoord },
+  });
+}
+
+export function haalBeheerOverzicht() {
+  return verzoek("/admin/overzicht");
+}
+
+export function beeindigSessies(gebruikerId) {
+  return verzoek(`/admin/gebruikers/${gebruikerId}/uitloggen`, { method: "POST" });
+}

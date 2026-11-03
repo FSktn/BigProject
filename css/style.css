@@ -308,3 +308,125 @@ th {
     color: #7b8291;
     text-align: center;
 }
+
+/* ---------- Beheeromgeving ---------- */
+
+.beheer-label {
+    margin: 0 0 2px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d8b25a;
+}
+
+.auth-pagina.beheer-pagina {
+    background: #14181c;
+    color: #e8eaee;
+}
+
+.beheer-kaart {
+    background: #1c2229;
+    color: #e8eaee;
+}
+
+.beheer-kaart h1 {
+    color: #f3f5f7;
+}
+
+.beheer-kaart .sub {
+    color: #9aa4b1;
+}
+
+.beheer-kaart input {
+    background: #12171c;
+    border-color: #2f3944;
+    color: #e8eaee;
+}
+
+.beheer-kaart #beheer-form button[type="submit"] {
+    background: #d8b25a;
+    color: #14181c;
+}
+
+.beheer-kaart .auth-hint a {
+    color: #d8b25a;
+}
+
+.beheer-topbar {
+    background: #14181c;
+}
+
+.beheer-topbar .topbar-rij {
+    align-items: center;
+}
+
+.account-link {
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 6px;
+    padding: 5px 10px;
+}
+
+.account-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.cijfers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cijfer {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cijfer-waarde {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1f6f54;
+}
+
+.cijfer-label {
+    font-size: 12px;
+    color: #5a6270;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tag-admin {
+    background: #d8b25a;
+    color: #14181c;
+    font-weight: 600;
+}
+
+.hint {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.leeg {
+    color: #9aa4b1;
+    font-size: 13px;
+}
+
+.wachtwoord-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.wachtwoord-form button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
