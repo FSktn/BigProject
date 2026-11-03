@@ -820,22 +820,13 @@ p.koning {
 
 /* ---------- Account in de topbar ---------- */
 
-.topbar-rij {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding-bottom: 16px;
-}
-
 .account {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 9px;
+    margin-left: auto;
 }
 
 .account-naam {
@@ -917,6 +908,15 @@ p.koning {
     line-height: 1.04;
     letter-spacing: -0.03em;
     color: var(--ink);
+}
+
+.auth-kaart h1 em {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.94em;
+    letter-spacing: -0.01em;
+    color: var(--green);
 }
 
 .auth-kaart .sub {
@@ -1071,14 +1071,13 @@ p.koning {
 }
 
 @media (max-width: 640px) {
-    .topbar-rij {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding-bottom: 12px;
+    .kop {
+        flex-wrap: wrap;
     }
 
     .account {
+        width: 100%;
+        margin-left: 0;
         justify-content: flex-start;
     }
 
