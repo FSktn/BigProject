@@ -212,13 +212,35 @@ export function kanFinaleBepalen(staat) {
   return isToernooiCompleet(staat.toernooi) && !staat.toernooi.finale;
 }
 
+/**
+ * De winnaar van baan 1 in de laatste ronde van een groep. Dat team heeft
+ * zich volgens de spelregels van het toernooi naar de hoogste baan gespeeld.
+ */
+export function winnaarBaan1(toernooi, groep) {
+  const laatsteRonde = wedstrijdenVan(toernooi, groep, CONFIG.rondesPerGroep);
+  const wedstrijd = laatsteRonde.find((w) => w.baan === 1);
+  if (!wedstrijd) return null;
+  return winnaarTeam(wedstrijd);
+}
+
+export function finalisten(staat) {
+  const toernooi = staat.toernooi;
+  if (!toernooi) return null;
+  const teamA = winnaarBaan1(toernooi, "A");
+  const teamB = winnaarBaan1(toernooi, "B");
+  if (!teamA || !teamB) return null;
+  return { teamA, teamB };
+}
+
 export function bepaalFinale(staat) {
   if (!kanFinaleBepalen(staat)) return { ok: false, fout: "Het toernooi is nog niet klaar." };
-  const groepA = klassement(staat, "A").slice(0, 2).map((r) => r.speler.id);
-  const groepB = klassement(staat, "B").slice(0, 2).map((r) => r.speler.id);
+
+  const paar = finalisten(staat);
+  if (!paar) return { ok: false, fout: "De winnaars van baan 1 zijn nog niet bekend." };
+
   staat.toernooi.finale = {
-    teamA: groepA,
-    teamB: groepB,
+    teamA: [...paar.teamA],
+    teamB: [...paar.teamB],
     scoreA: null,
     scoreB: null,
   };

@@ -124,16 +124,29 @@ test("rangschikt spelers op punten en kent posities toe", () => {
   }
 });
 
-test("bepaalt de finale uit de beste twee van elke groep", () => {
+test("bepaalt de finale uit de winnaars van baan 1 van elke groep", () => {
   const staat = gestartToernooi();
   speelHeleToernooi(staat);
+
   const uitkomst = bepaalFinale(staat);
   assert.equal(uitkomst.ok, true, uitkomst.fout);
+
   const finale = staat.toernooi.finale;
+  const baan1 = (groep) =>
+    winnaarTeam(wedstrijdenVan(staat.toernooi, groep, CONFIG.rondesPerGroep).find((w) => w.baan === 1));
+
   assert.equal(finale.teamA.length, 2);
   assert.equal(finale.teamB.length, 2);
-  const topA = klassement(staat, "A").slice(0, 2).map((r) => r.speler.id);
-  assert.deepEqual([...finale.teamA].sort(), [...topA].sort());
+  assert.deepEqual([...finale.teamA].sort(), [...baan1("A")].sort());
+  assert.deepEqual([...finale.teamB].sort(), [...baan1("B")].sort());
+});
+
+test("bepaalt de finale pas als alle rondes van beide groepen klaar zijn", () => {
+  const staat = gestartToernooi();
+  speelRonde(staat, "A", 1);
+  const uitkomst = bepaalFinale(staat);
+  assert.equal(uitkomst.ok, false);
+  assert.equal(staat.toernooi.finale, null);
 });
 
 test("wijst de winnaar van de finale aan als King of the Court", () => {

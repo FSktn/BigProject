@@ -49,6 +49,10 @@ function naamVan(id) {
   return vindSpeler(staat, id)?.naam ?? "?";
 }
 
+function teamNaam(team) {
+  return team.map((id) => esc(naamVan(id))).join(" &amp; ");
+}
+
 function groepVan(id) {
   const groepen = staat.toernooi?.groepen;
   if (!groepen) return null;
@@ -240,6 +244,29 @@ function klassementTabel(groep) {
   </table>`;
 }
 
+function uitslagenTabel(groep) {
+  const rijen = staat.toernooi.wedstrijden
+    .filter((w) => w.groep === groep && w.scoreA !== null && w.scoreB !== null)
+    .sort((a, b) => a.ronde - b.ronde || a.baan - b.baan)
+    .map((w) => `
+      <tr>
+        <td>${w.ronde}</td>
+        <td>${w.baan}</td>
+        <td>${teamNaam(w.teamA)}</td>
+        <td>${w.scoreA} - ${w.scoreB}</td>
+        <td>${teamNaam(w.teamB)}</td>
+      </tr>
+    `)
+    .join("");
+
+  if (!rijen) return `<p>Nog geen uitslagen in groep ${groep}.</p>`;
+
+  return `<table>
+    <thead><tr><th>Ronde</th><th>Baan</th><th>Team A</th><th>Uitslag</th><th>Team B</th></tr></thead>
+    <tbody>${rijen}</tbody>
+  </table>`;
+}
+
 function viewSpelen() {
   if (!staat.toernooi) {
     return `<section class="card"><h2>Spelen</h2><p>Start eerst de loting.</p></section>`;
@@ -257,6 +284,10 @@ function viewSpelen() {
       <section class="card">
         <h2>Stand groep ${groep}</h2>
         ${klassementTabel(groep)}
+      </section>
+      <section class="card">
+        <h2>Uitslagen groep ${groep}</h2>
+        ${uitslagenTabel(groep)}
       </section>
     `;
   }).join("");
@@ -328,7 +359,7 @@ function viewFinale() {
   const finale = staat.toernooi.finale;
   if (!finale) {
     return `<section class="card"><h2>Finale</h2>
-      <p>Alle rondes zijn gespeeld. Bepaal de finale: de beste twee spelers van elke groep spelen om de titel.</p>
+      <p>Alle rondes zijn gespeeld. Bepaal de finale: de winnaars van baan 1 van groep A en groep B spelen om de titel.</p>
       <button class="primary" data-action="bepaal-finale">Bepaal de finale</button>
       ${meldingHtml()}
     </section>`;
@@ -345,9 +376,9 @@ function viewFinale() {
     <h2>Finale - ${finaletijd()}</h2>
     <div class="baan-kaart">
       <h3>Baan 1</h3>
-      <div>${teamA}</div>
+      <div><span class="tag">Groep A</span> ${teamA}</div>
       <div>tegen</div>
-      <div>${teamB}</div>
+      <div><span class="tag">Groep B</span> ${teamB}</div>
       <form id="finale-form">
         <div class="uitslag-form">
           <input name="scoreA" type="number" min="0" max="99" value="${finale.scoreA ?? ""}" required>

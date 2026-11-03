@@ -124,7 +124,9 @@ De starttijd staat standaard op 13:00 en is aanpasbaar in `js/config.js`.
 
 ### 2.7 Finale
 
-Zodra alle zes rondes van beide groepen zijn gespeeld, spelen de twee best geklasseerde spelers van groep A tegen de twee best geklasseerde spelers van groep B. De winnaar van deze wedstrijd is King of the Court.
+Zodra alle zes rondes van beide groepen zijn gespeeld, spelen de winnaars van baan 1 van groep A tegen de winnaars van baan 1 van groep B. Dat zijn de teams die zich in de laatste ronde naar de hoogste baan hebben gespeeld. De winnaar van deze wedstrijd is King of the Court.
+
+Het klassement per groep blijft daarnaast zichtbaar. Dat is geen voorwaarde voor de finale, maar het geeft de organisatie een overzicht van alle uitslagen en punten.
 
 ### 2.8 Teststrategie
 
