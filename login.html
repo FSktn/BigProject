@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inloggen | King of the Court</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-pagina">
+    <main class="auth-kaart">
+        <h1>King of the Court</h1>
+        <p class="sub">Log in om het padeltoernooi te beheren.</p>
+
+        <div class="auth-tabs">
+            <button data-modus="login" class="active" type="button">Inloggen</button>
+            <button data-modus="registreer" type="button">Account maken</button>
+        </div>
+
+        <p id="auth-melding" class="melding fout" hidden></p>
+
+        <form id="auth-form">
+            <label>
+                Gebruikersnaam
+                <input name="gebruikersnaam" required minlength="3" maxlength="50"
+                       autocapitalize="none" autocomplete="username" spellcheck="false">
+            </label>
+            <label>
+                Wachtwoord
+                <input name="wachtwoord" type="password" required minlength="8" maxlength="200"
+                       autocomplete="current-password">
+            </label>
+            <button type="submit" id="auth-knop">Inloggen</button>
+        </form>
+
+        <p class="auth-hint">
+            Beheerdersaccount: <strong>admin</strong> / <strong>admin12345</strong>
+        </p>
+    </main>
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>
