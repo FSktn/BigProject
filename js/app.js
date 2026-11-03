@@ -425,9 +425,15 @@ const views = {
 function accountHtml() {
   if (!gebruiker) return "";
   const rol = gebruiker.rol === "admin" ? "Beheerder" : "Speler";
+  const beheerLink =
+    gebruiker.rol === "admin"
+      ? `<a class="account-link" href="admin.html">Beheer</a>`
+      : "";
+
   return `
     <span class="account-naam">${esc(gebruiker.gebruikersnaam)}</span>
     <span class="account-rol">${rol}</span>
+    ${beheerLink}
     <button type="button" data-action="uitloggen">Uitloggen</button>
   `;
 }
