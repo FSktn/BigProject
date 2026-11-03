@@ -9,7 +9,8 @@ Applicatie voor het King of the Court-padeltoernooi van Padel Kingz (project 202
 - Per ronde spelen 24 spelers tegelijk op 6 banen, met wedstrijden van 20 minuten.
 - Na elke wedstrijd schuift de winnaar een baan op en de verliezer een baan terug. Op de nieuwe baan wisselen de spelers van medespeler.
 - Per speler is te zien wanneer, op welke baan en met wie wordt gespeeld, plus de uitslagen.
-- Uitslagen, klassement en de finale: de besten van elke groep spelen om de titel King of the Court.
+- Uitslagen en klassement per groep, met een overzicht van alle gespeelde wedstrijden.
+- Finale: de winnaars van baan 1 van groep A en groep B spelen om de titel King of the Court.
 
 ## Snel starten
 
@@ -40,14 +41,16 @@ js/loting.js        groepen, teams en baanindeling
 js/competitie.js    rondes, baanrotatie, uitslagen, klassement en finale
 js/app.js           interface en events
 test/               geautomatiseerde tests
-docs/               projectplan, ontwerp en logboek
+docs/               projectplan, ontwerp, prototype, logboek en evaluatie
 ```
 
 ## Documentatie
 
 - [Projectplan](docs/projectplan.md)
 - [Functioneel en technisch ontwerp](docs/ontwerp.md)
+- [Prototype met wireframes](docs/prototype.md)
 - [Logboek](docs/logboek.md)
+- [Evaluatieverslag](docs/evaluatie.md)
 
 ## Techniek
 
