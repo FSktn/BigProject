@@ -47,6 +47,15 @@ Overzicht van de werkzaamheden per dag. Status: (done), (in progress) of (pendin
 | 14-04-2026 | Teruggekeken op het project en verbeterpunten genoteerd | Evaluatieverslag | (in progress) |
 | 17-04-2026 | Feedback van docent en opdrachtgever verwerkt | Definitief evaluatieverslag | (pending) |
 
+## Nawerk na de oplevering
+
+| Datum | Activiteit | Resultaat | Status |
+| --- | --- | --- | --- |
+| 03-11-2026 | Briefing naast de code gelegd en de finale-regel gecontroleerd | Finale gaat nu tussen de winnaars van baan 1 van elke groep | (done) |
+| 03-11-2026 | Overzicht van alle uitslagen per groep toegevoegd aan het scherm Spelen | Organisatie ziet alle uitslagen, niet alleen de lopende ronde | (done) |
+| 03-11-2026 | Prototype als wireframes vastgelegd in `docs/prototype.md` | Prototype-deliverable compleet | (done) |
+| 03-11-2026 | Evaluatieverslag geschreven in `docs/evaluatie.md` | Evaluatie-deliverable compleet | (done) |
+
 ## Verbeterpunten voor een volgende versie
 
 - Accounts voor spelers, zodat het schema ook op hun eigen telefoon terug te vinden is.
