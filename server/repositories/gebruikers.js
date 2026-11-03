@@ -24,3 +24,34 @@ export async function telGebruikers() {
   const [rijen] = await maakPool().query("SELECT COUNT(*) AS aantal FROM gebruikers");
   return Number(rijen[0]?.aantal ?? 0);
 }
+
+export async function haalGebruikersOverzicht() {
+  const [rijen] = await maakPool().query(
+    `SELECT g.id,
+            g.gebruikersnaam,
+            g.rol,
+            g.aangemaakt_op,
+            COUNT(s.token) AS actieve_sessies
+       FROM gebruikers g
+       LEFT JOIN sessies s
+              ON s.gebruiker_id = g.id
+             AND s.verloopt_op > NOW()
+      GROUP BY g.id, g.gebruikersnaam, g.rol, g.aangemaakt_op
+      ORDER BY g.rol = 'admin' DESC, g.aangemaakt_op ASC`,
+  );
+
+  return rijen.map((rij) => ({
+    id: rij.id,
+    gebruikersnaam: rij.gebruikersnaam,
+    rol: rij.rol,
+    aangemaaktOp: rij.aangemaakt_op,
+    actieveSessies: Number(rij.actieve_sessies ?? 0),
+  }));
+}
+
+export async function wijzigWachtwoord(gebruikerId, wachtwoordHash) {
+  await maakPool().query("UPDATE gebruikers SET wachtwoord_hash = ? WHERE id = ?", [
+    wachtwoordHash,
+    gebruikerId,
+  ]);
+}

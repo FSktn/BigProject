@@ -42,3 +42,16 @@ export function valideerStaat(staat) {
   if (!Array.isArray(staat.spelers)) return "De spelerslijst ontbreekt.";
   return null;
 }
+
+export function valideerWachtwoordWijziging({ huidigWachtwoord, nieuwWachtwoord }) {
+  const huidigFout = valideerWachtwoord(huidigWachtwoord);
+  if (huidigFout) return huidigFout;
+
+  const nieuwFout = valideerWachtwoord(nieuwWachtwoord);
+  if (nieuwFout) return nieuwFout;
+
+  if (huidigWachtwoord === nieuwWachtwoord) {
+    return "Het nieuwe wachtwoord moet verschillen van het huidige.";
+  }
+  return null;
+}

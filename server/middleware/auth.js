@@ -32,11 +32,15 @@ export function vereisLogin(req, res, next) {
   return next();
 }
 
+export function isBeheerder(sessie) {
+  return sessie?.gebruiker?.rol === "admin";
+}
+
 export function vereisAdmin(req, res, next) {
   if (!req.sessie) {
     return res.status(401).json({ fout: "Je moet eerst inloggen." });
   }
-  if (req.sessie.gebruiker.rol !== "admin") {
+  if (!isBeheerder(req.sessie)) {
     return res.status(403).json({ fout: "Alleen beheerders mogen dit doen." });
   }
   return next();

@@ -47,3 +47,36 @@ export async function wisStaat(gebruikerId) {
     { upsert: true },
   );
 }
+
+function isGespeeld(wedstrijd) {
+  return (
+    wedstrijd?.scoreA !== null &&
+    wedstrijd?.scoreA !== undefined &&
+    wedstrijd?.scoreB !== null &&
+    wedstrijd?.scoreB !== undefined
+  );
+}
+
+export function vatToernooiSamen(document) {
+  const spelers = Array.isArray(document?.spelers) ? document.spelers.length : 0;
+  const toernooi = document?.toernooi ?? null;
+  const wedstrijden = Array.isArray(toernooi?.wedstrijden) ? toernooi.wedstrijden : [];
+  const finale = toernooi?.finale ?? null;
+
+  return {
+    spelers,
+    wedstrijden: wedstrijden.length,
+    gespeeld: wedstrijden.filter(isGespeeld).length,
+    finaleBepaald: Boolean(finale),
+    finaleKlaar: Boolean(finale && isGespeeld(finale)),
+    bijgewerktOp: document?.bijgewerktOp ?? null,
+  };
+}
+
+export async function haalAlleToernooien() {
+  const documenten = await collectie().find({}).toArray();
+  return documenten.map((document) => ({
+    eigenaarId: document.eigenaarId,
+    ...vatToernooiSamen(document),
+  }));
+}

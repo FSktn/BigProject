@@ -31,3 +31,17 @@ export async function verwijderSessie(token) {
 export async function verwijderVerlopenSessies() {
   await maakPool().query("DELETE FROM sessies WHERE verloopt_op < NOW()");
 }
+
+export async function telActieveSessies() {
+  const [rijen] = await maakPool().query(
+    "SELECT COUNT(*) AS aantal FROM sessies WHERE verloopt_op > NOW()",
+  );
+  return Number(rijen[0]?.aantal ?? 0);
+}
+
+export async function verwijderSessiesVanGebruiker(gebruikerId) {
+  const [uitkomst] = await maakPool().query("DELETE FROM sessies WHERE gebruiker_id = ?", [
+    gebruikerId,
+  ]);
+  return uitkomst.affectedRows;
+}

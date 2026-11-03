@@ -2,8 +2,8 @@ import { Router } from "express";
 import { SERVER_CONFIG } from "../config.js";
 import { hashWachtwoord, controleerWachtwoord } from "../lib/wachtwoord.js";
 import { maakToken } from "../lib/tokens.js";
-import { valideerRegistratie, valideerGebruikersnaam } from "../lib/validatie.js";
-import { zoekGebruikerOpNaam, maakGebruiker } from "../repositories/gebruikers.js";
+import { valideerRegistratie, valideerGebruikersnaam, valideerWachtwoordWijziging } from "../lib/validatie.js";
+import { zoekGebruikerOpNaam, maakGebruiker, wijzigWachtwoord } from "../repositories/gebruikers.js";
 import { maakSessie, verwijderSessie } from "../repositories/sessies.js";
 import { vereisLogin } from "../middleware/auth.js";
 
@@ -86,4 +86,52 @@ authRouter.post("/uitloggen", vereisLogin, async (req, res, next) => {
 
 authRouter.get("/mij", vereisLogin, (req, res) => {
   res.json({ gebruiker: req.sessie.gebruiker });
+});
+
+authRouter.post("/admin-login", async (req, res, next) => {
+  try {
+    const { gebruikersnaam, wachtwoord } = req.body ?? {};
+
+    const naamFout = valideerGebruikersnaam(gebruikersnaam);
+    if (naamFout) return res.status(400).json({ fout: naamFout });
+
+    const rij = await zoekGebruikerOpNaam(String(gebruikersnaam).trim());
+    const wachtwoordKlopt = rij
+      ? await controleerWachtwoord(wachtwoord, rij.wachtwoord_hash)
+      : false;
+
+    // Bewust dezelfde melding voor een onbekend account, een fout wachtwoord
+    // en een account zonder beheerdersrol. Zo is niet te zien welke van de
+    // drie het geval is.
+    if (!rij || !wachtwoordKlopt || rij.rol !== "admin") {
+      return res
+        .status(401)
+        .json({ fout: "Deze inloggegevens geven geen toegang tot het beheer." });
+    }
+
+    const gebruiker = { id: rij.id, gebruikersnaam: rij.gebruikersnaam, rol: rij.rol };
+    await startSessie(res, gebruiker);
+    return res.json({ gebruiker });
+  } catch (fout) {
+    return next(fout);
+  }
+});
+
+authRouter.put("/wachtwoord", vereisLogin, async (req, res, next) => {
+  try {
+    const { huidigWachtwoord, nieuwWachtwoord } = req.body ?? {};
+
+    const fout = valideerWachtwoordWijziging({ huidigWachtwoord, nieuwWachtwoord });
+    if (fout) return res.status(400).json({ fout });
+
+    const rij = await zoekGebruikerOpNaam(req.sessie.gebruiker.gebruikersnaam);
+    if (!rij || !(await controleerWachtwoord(huidigWachtwoord, rij.wachtwoord_hash))) {
+      return res.status(401).json({ fout: "Het huidige wachtwoord is onjuist." });
+    }
+
+    await wijzigWachtwoord(rij.id, await hashWachtwoord(nieuwWachtwoord));
+    return res.json({ ok: true });
+  } catch (fout) {
+    return next(fout);
+  }
 });

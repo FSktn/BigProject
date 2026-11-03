@@ -8,9 +8,10 @@ import { wachtOpMysql, initialiseerSchema, sluitMysql } from "./db/mysql.js";
 import { verbindMongo, sluitMongo } from "./db/mongo.js";
 import { zoekGebruikerOpNaam, maakGebruiker } from "./repositories/gebruikers.js";
 import { hashWachtwoord } from "./lib/wachtwoord.js";
-import { laadSessie } from "./middleware/auth.js";
+import { laadSessie, isBeheerder } from "./middleware/auth.js";
 import { authRouter } from "./routes/auth.js";
 import { staatRouter } from "./routes/staat.js";
+import { adminRouter } from "./routes/admin.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORTEL = path.resolve(__dirname, "..");
@@ -25,6 +26,7 @@ export function maakApp() {
   app.get("/api/gezondheid", (req, res) => res.json({ ok: true }));
   app.use("/api/auth", authRouter);
   app.use("/api/staat", staatRouter);
+  app.use("/api/admin", adminRouter);
 
   app.use((req, res, next) => {
     if (req.path.startsWith("/api/")) {
@@ -45,6 +47,17 @@ export function maakApp() {
   app.get("/login.html", (req, res) => {
     if (req.sessie) return res.redirect("/");
     return res.sendFile(path.join(WORTEL, "login.html"));
+  });
+
+  app.get("/admin-login.html", (req, res) => {
+    if (isBeheerder(req.sessie)) return res.redirect("/admin.html");
+    return res.sendFile(path.join(WORTEL, "admin-login.html"));
+  });
+
+  app.get("/admin.html", (req, res) => {
+    if (!req.sessie) return res.redirect("/admin-login.html");
+    if (!isBeheerder(req.sessie)) return res.redirect("/");
+    return res.sendFile(path.join(WORTEL, "admin.html"));
   });
 
   app.use((req, res) => res.status(404).type("text").send("Niet gevonden"));
