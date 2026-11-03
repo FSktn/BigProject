@@ -55,10 +55,14 @@ Overzicht van de werkzaamheden per dag. Status: (done), (in progress) of (pendin
 | 03-11-2026 | Overzicht van alle uitslagen per groep toegevoegd aan het scherm Spelen | Organisatie ziet alle uitslagen, niet alleen de lopende ronde | (done) |
 | 03-11-2026 | Prototype als wireframes vastgelegd in `docs/prototype.md` | Prototype-deliverable compleet | (done) |
 | 03-11-2026 | Evaluatieverslag geschreven in `docs/evaluatie.md` | Evaluatie-deliverable compleet | (done) |
+| 03-11-2026 | Loginpagina met registreren en inloggen gebouwd | Accounts werken, wachtwoorden worden gehasht | (done) |
+| 03-11-2026 | Datasplitsing doorgevoerd: MySQL voor accounts en sessies, MongoDB voor de toernooistand | Twee databases met elk een eigen verantwoordelijkheid | (done) |
+| 03-11-2026 | Express-server met sessiecontrole toegevoegd; servercode en `.env` niet meer publiek bereikbaar | API en pagina's zijn afgeschermd | (done) |
+| 03-11-2026 | Tests voor wachtwoordhashes, tokens en accountvalidatie toegevoegd | 31 groene tests | (done) |
 
 ## Verbeterpunten voor een volgende versie
 
-- Accounts voor spelers, zodat het schema ook op hun eigen telefoon terug te vinden is.
 - Pushmeldingen wanneer een speler bijna aan de beurt is.
 - Meerdere toernooien naast elkaar beheren.
 - Uitgebreidere statistieken per speler.
+- Wachtwoord vergeten en e-mailverificatie.

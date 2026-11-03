@@ -8,13 +8,14 @@ De applicatie ondersteunt de hele organisatie van het toernooi: inschrijven, dee
 2. Automatische loting in twee groepen van 24, gebalanceerd op speelniveau en zoveel mogelijk gemengd op leeftijd en geslacht.
 3. Wedstrijd- en baanschema per speler en een overzicht van alle uitslagen voor de organisatie.
 4. Finale-bepaling tussen de winnaars van baan 1 van beide groepen.
+5. Inloggen met een eigen account, met een bewuste splitsing van de opslag: accounts en sessies in MySQL, de toernooigegevens in MongoDB.
 
 ## Wat goed ging
 
 - De spelregels waren snel duidelijk. De baanrotatie ("winnaar een baan op, verliezer een baan terug, daarna partners wisselen") is als eerste gebouwd en met tests vastgelegd. Daardoor konden we de interface daarna zonder discussie aansluiten op de logica.
 - De kernlogica staat los van de interface. Loting, rotatie en klassement zijn te testen zonder browser, wat het opsporen van fouten een stuk sneller maakte.
 - Het werken met een volledig gevuld deelnemersveld (48 spelers) als testcase werkte goed: fouten in de rotatie kwamen daardoor meteen bovendrijven.
-- De applicatie heeft geen server en geen buildstap nodig. Op het toernooi is een laptop of telefoon met een browser genoeg.
+- De frontend heeft geen buildstap nodig. De server is bewust klein gehouden: één Express-app die de bestanden serveert en de API aanbiedt.
 
 ## Wat beter kon
 
@@ -22,6 +23,15 @@ De applicatie ondersteunt de hele organisatie van het toernooi: inschrijven, dee
 - De interface is in de creatiefase te lang vooruitgeschoven. Daardoor moest er achteraf nog veel tekst en opmaak worden aangepast. Een simpele versie vanaf het begin was sneller geweest.
 - De twee reservespelers zijn functioneel (ze schuiven door als iemand afzegt), maar er is geen scherm waarin de organisatie ziet wie er als eerste reserve klaarstaat. Dat is nu impliciet: de statuskolom in het deelnemersoverzicht.
 - Er is nog geen mogelijkheid om een speler tijdens het toernooi te vervangen. Dat is bewust buiten scope gelaten, maar in de praktijk wel de meest logische wens van een organisator.
+
+## Datasplitsing
+
+Voor de oplevering moest de opslag worden gesplitst over een relationele en een documentdatabase. We hebben eerst gekeken naar de vorm van de gegevens in plaats van naar de database die we al kenden:
+
+- Accounts, rollen en sessies hebben een vaste vorm en veel onderlinge relaties. Een unieke gebruikersnaam en een foreign key van sessie naar gebruiker zijn precies waar MySQL sterk in is. Daarom staan die in MySQL.
+- De toernooistand is één diep genest object dat per ronde groeit en altijd in zijn geheel wordt gelezen en geschreven. Dat past bij één document in MongoDB; in MySQL zou het een extra tabel met een join per wedstrijd worden.
+
+Wat we hieruit meenemen: de keuze volgt uit de gegevens, niet uit de technologie. De grens tussen de twee databases is ook scherp te trekken: de sessie uit MySQL bepaalt "wie mag dit", de toernooistand uit MongoDB bepaalt "wat staat er". Daardoor raken de twee databases elkaar niet en kon de toernooilogica blijven werken zoals hij was.
 
 ## Feedback en verwerking
 

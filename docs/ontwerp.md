@@ -6,6 +6,7 @@
 
 | Scherm | Doel |
 | --- | --- |
+| Inloggen | Registreren of inloggen; wie al ingelogd is gaat direct door naar de app |
 | Inschrijven | Speler toevoegen met naam, leeftijd, geslacht en speelniveau |
 | Deelnemers | Overzicht van alle inschrijvingen, beheer en demo-vulling |
 | Loting | Groepen en eerste ronde genereren en tonen |
@@ -35,23 +36,55 @@
 
 ### 2.1 Architectuur
 
-De applicatie is een statische webapp zonder server en zonder buildstap. De browser laadt `index.html`, dat de styling en de JavaScript-modules inlaadt. Alle gegevens worden lokaal opgeslagen met `localStorage`, zodat de organisatie niet afhankelijk is van internet.
+De applicatie bestaat uit een statische frontend en een kleine Express-server. De browser laadt `login.html` of `index.html` met de bijbehorende JavaScript-modules. De server serveert die bestanden en biedt een JSON-API aan. Voor de opslag worden twee databases gebruikt, elk voor het soort gegevens dat daar het beste past.
 
 ```
-index.html
-css/style.css
-js/config.js       constanten en labels
-js/store.js        spelers, validatie en opslag
-js/loting.js       groepen, teams en baanindeling
-js/competitie.js   rondes, baanrotatie, uitslagen, klassement en finale
-js/app.js          interface en events
-test/              geautomatiseerde tests
-docs/              projectdocumentatie
+login.html           inloggen en registreren
+index.html           de toernooiapp
+css/style.css        styling
+js/config.js         constanten en labels
+js/store.js          spelers, validatie en lokale cache
+js/loting.js         groepen, teams en baanindeling
+js/competitie.js     rondes, baanrotatie, uitslagen, klassement en finale
+js/app.js            interface en events
+js/api.js            communicatie met de server
+js/login.js          inlogformulier
+server/index.js      Express-server
+server/db/           verbindingen met MySQL en MongoDB
+server/repositories/ queries per database
+server/routes/       auth- en toernooi-eindpunten
+server/middleware/   sessiecontrole
+server/lib/          wachtwoordhashes, tokens en validatie
+test/                geautomatiseerde tests
+docs/                projectdocumentatie
 ```
 
 De kernlogica (`store`, `loting`, `competitie`) is volledig losgekoppeld van de interface. Daardoor kan dezelfde code in de browser en in Node worden getest.
 
-### 2.2 Datamodel
+Wachtwoorden worden gehasht met scrypt en een eigen salt per wachtwoord. Na het inloggen krijgt de browser een httpOnly-sessiecookie. De server controleert die cookie bij elk verzoek tegen de `sessies`-tabel in MySQL, en verwijst bezoekers zonder sessie door naar `login.html`.
+
+### 2.2 Datamodel en datasplitsing
+
+De gegevens zijn in twee delen gesplitst, omdat ze een verschillende vorm hebben.
+
+| Deel | Database | Onderbouwing |
+| --- | --- | --- |
+| Accounts, rollen en sessies | MySQL (relationeel) | Vaste kolommen, een unieke gebruikersnaam en een foreign key van sessie naar gebruiker. Dat zijn precies de sterke punten van een relationele database. |
+| Spelers, loting, wedstrijden en uitslagen | MongoDB (document) | Diep geneste structuren die per ronde groeien. De app leest en schrijft de hele toernooistand in één keer, wat goed past bij één document per toernooi. |
+
+MySQL-schema:
+
+```
+gebruikers                        sessies
+----------------------------      ----------------------------
+id              PK                token             PK
+gebruikersnaam  UNIQUE            gebruiker_id      FK -> gebruikers.id
+wachtwoord_hash                   verloopt_op
+rol             admin | speler    aangemaakt_op
+aangemaakt_op
+```
+
+MongoDB-document in `kotc.toernooien`: `eigenaarId`, `spelers`, `toernooi`, `volgendeId` en `bijgewerktOp`. Het veld `toernooi` bevat de geneste structuur die hieronder staat.
 
 Speler:
 
@@ -136,5 +169,6 @@ De kernlogica en de schermen worden getest met de ingebouwde testrunner van Node
 - `test/loting.test.mjs`: groepen, teams en baanverdeling.
 - `test/competitie.test.mjs`: rondes, baanrotatie, partnerwissel, klassement en finale.
 - `test/app.test.mjs`: alle schermen renderen en het inschrijfformulier werkt.
+- `test/auth.test.mjs`: wachtwoordhashes, sessietokens en de validatie van accounts.
 
-Uitvoeren met `npm test`.
+Uitvoeren met `npm test`. De tests hebben geen draaiende databases nodig: de pure logica en de schermen worden los getest. De API is daarnaast met de hand gecontroleerd tegen de draaiende MySQL- en MongoDB-containers.
