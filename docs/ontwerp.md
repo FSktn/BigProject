@@ -7,6 +7,8 @@
 | Scherm | Doel |
 | --- | --- |
 | Inloggen | Registreren of inloggen; wie al ingelogd is gaat direct door naar de app |
+| Beheerlogin | Aparte login die alleen accounts met de rol admin doorlaat |
+| Beheer | Overzicht van accounts en toernooien, wachtwoord wijzigen, sessies beëindigen |
 | Inschrijven | Speler toevoegen met naam, leeftijd, geslacht en speelniveau |
 | Deelnemers | Overzicht van alle inschrijvingen, beheer en demo-vulling |
 | Loting | Groepen en eerste ronde genereren en tonen |
@@ -40,6 +42,8 @@ De applicatie bestaat uit een statische frontend en een kleine Express-server. D
 
 ```
 login.html           inloggen en registreren
+admin-login.html     beheerderslogin
+admin.html           beheeromgeving
 index.html           de toernooiapp
 css/style.css        styling
 js/config.js         constanten en labels
@@ -49,10 +53,12 @@ js/competitie.js     rondes, baanrotatie, uitslagen, klassement en finale
 js/app.js            interface en events
 js/api.js            communicatie met de server
 js/login.js          inlogformulier
+js/admin.js          beheeroverzicht
+js/admin-login.js    beheerderslogin
 server/index.js      Express-server
 server/db/           verbindingen met MySQL en MongoDB
 server/repositories/ queries per database
-server/routes/       auth- en toernooi-eindpunten
+server/routes/       auth-, toernooi- en beheer-eindpunten
 server/middleware/   sessiecontrole
 server/lib/          wachtwoordhashes, tokens en validatie
 test/                geautomatiseerde tests

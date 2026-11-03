@@ -31,6 +31,27 @@ Open daarna http://localhost:8080. Je komt eerst op de inlogpagina. Log in met h
 
 Stoppen: `Ctrl+C` voor de app en `npm run db:stop` voor de databases.
 
+## Beheeromgeving
+
+Het beheer zit achter een eigen login, los van de spelerslogin:
+
+| Pagina | Wie |
+| --- | --- |
+| `login.html` | Iedereen, om in te loggen of een spelersaccount te maken |
+| `admin-login.html` | Alleen de beheerder |
+| `admin.html` | Alleen de beheerder |
+
+Alleen accounts met de rol `admin` in MySQL komen door de beheerderslogin. Nieuwe accounts die zich via de app registreren krijgen altijd de rol `speler`, dus er kan niet per ongeluk een tweede beheerder ontstaan.
+
+Op `admin.html` staat:
+
+- het aantal accounts, beheerders, actieve sessies en toernooien;
+- per account de rol, het aantal actieve sessies en de stand van het toernooi (spelers, gespeelde wedstrijden, finale);
+- een knop om iemands sessies te beëindigen;
+- een formulier om je eigen beheerderswachtwoord te wijzigen.
+
+De beheerder komt uit `.env` (`SEED_ADMIN_NAAM` en `SEED_ADMIN_WACHTWOORD`) en wordt alleen aangemaakt als het account nog niet bestaat. Wil je een andere naam of wachtwoord? Kopieer `.env.example` naar `.env` en pas de waarden aan. Op een bestaande installatie wijzig je het wachtwoord via `admin.html`.
+
 ## Tests
 
 ```
@@ -44,6 +65,8 @@ De tests dekken de inschrijving, de loting, de baanrotatie, het klassement, de f
 ```
 index.html              startpagina (na inloggen)
 login.html              inlog- en registratiepagina
+admin.html              beheeromgeving (alleen voor de beheerder)
+admin-login.html        aparte beheerderslogin
 css/style.css           styling
 js/config.js            constanten en labels
 js/store.js             spelers, validatie en lokale opslag
@@ -52,10 +75,12 @@ js/competitie.js        rondes, baanrotatie, uitslagen, klassement en finale
 js/app.js               interface en events
 js/api.js               communicatie met de server
 js/login.js             inlogformulier
+js/admin.js             beheeroverzicht
+js/admin-login.js       beheerderslogin
 server/index.js         Express-server
 server/db/              verbindingen met MySQL en MongoDB
 server/repositories/    queries per database
-server/routes/          auth- en toernooi-eindpunten
+server/routes/          auth-, toernooi- en beheer-eindpunten
 server/middleware/      sessiecontrole
 server/lib/             wachtwoordhashes, tokens en validatie
 test/                   geautomatiseerde tests
@@ -112,11 +137,15 @@ De lijst met wedstrijden is diep genest en groeit per ronde. In een relationele 
 | --- | --- | --- |
 | POST | `/api/auth/registreer` | MySQL |
 | POST | `/api/auth/login` | MySQL |
+| POST | `/api/auth/admin-login` | MySQL |
 | POST | `/api/auth/uitloggen` | MySQL |
 | GET | `/api/auth/mij` | MySQL |
+| PUT | `/api/auth/wachtwoord` | MySQL |
 | GET | `/api/staat` | MongoDB |
 | PUT | `/api/staat` | MongoDB |
 | DELETE | `/api/staat` | MongoDB |
+| GET | `/api/admin/overzicht` | MySQL + MongoDB |
+| POST | `/api/admin/gebruikers/:id/uitloggen` | MySQL |
 
 ## Documentatie
 

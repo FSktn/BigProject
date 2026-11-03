@@ -59,6 +59,9 @@ Overzicht van de werkzaamheden per dag. Status: (done), (in progress) of (pendin
 | 03-11-2026 | Datasplitsing doorgevoerd: MySQL voor accounts en sessies, MongoDB voor de toernooistand | Twee databases met elk een eigen verantwoordelijkheid | (done) |
 | 03-11-2026 | Express-server met sessiecontrole toegevoegd; servercode en `.env` niet meer publiek bereikbaar | API en pagina's zijn afgeschermd | (done) |
 | 03-11-2026 | Tests voor wachtwoordhashes, tokens en accountvalidatie toegevoegd | 31 groene tests | (done) |
+| 03-11-2026 | Aparte beheerderslogin en beheerpagina gebouwd, alleen bereikbaar met de rol `admin` | Beheeromgeving voor de organisatie | (done) |
+| 03-11-2026 | Overzicht van accounts, sessies en toernooien op de beheerpagina | Beheerder ziet in één scherm wat er speelt | (done) |
+| 03-11-2026 | Wachtwoord wijzigen en sessies beëindigen toegevoegd aan het beheer | Beheerder kan zijn eigen toegang beheren | (done) |
 
 ## Verbeterpunten voor een volgende versie
 
