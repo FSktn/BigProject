@@ -67,9 +67,11 @@ test("valideert een registratie in één keer", () => {
   assert.ok(valideerRegistratie({ gebruikersnaam: "goede-naam", wachtwoord: "wachtwoord123", rol: "baas" }));
 });
 
-test("valideert de vorm van de toernooigegevens", () => {
-  assert.equal(valideerStaat({ spelers: [], toernooi: null, volgendeId: 1 }), null);
+test("valideert de vorm van de bouldergegevens", () => {
+  assert.equal(valideerStaat({ klimmers: [], klimmen: [], pogingen: [] }), null);
+  assert.equal(valideerStaat({ klimmers: [] }), null);
   assert.ok(valideerStaat(null));
   assert.ok(valideerStaat([]));
-  assert.ok(valideerStaat({ toernooi: null }));
+  assert.ok(valideerStaat({ klimmen: [] }));
+  assert.ok(valideerStaat({ klimmers: [], pogingen: "geen lijst" }));
 });

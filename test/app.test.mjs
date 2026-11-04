@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CONFIG } from "../js/config.js";
 
 class FakeElement {
   constructor() {
     this.listeners = {};
     this.html = "";
     this.dataset = {};
+    this.textContent = "";
   }
 
   set innerHTML(waarde) {
@@ -40,6 +40,7 @@ function bouwDom() {
     querySelectorAll() {
       return [];
     },
+    addEventListener() {},
   };
   const opslag = new Map();
   const localStorage = {
@@ -50,48 +51,45 @@ function bouwDom() {
   return { document, localStorage, elementen };
 }
 
-test("rendert alle schermen en verwerkt een inschrijving", async () => {
+const SCHERMEN = [
+  "vandaag",
+  "klimmen",
+  "timer",
+  "ranking",
+  "uitdagingen",
+  "competities",
+  "klimmers",
+];
+
+test("rendert alle boulder-schermen en voegt een klimmer toe", async () => {
   const { document, localStorage, elementen } = bouwDom();
   globalThis.document = document;
   globalThis.localStorage = localStorage;
 
-  const store = await import("../js/store.js");
-  const competitie = await import("../js/competitie.js");
-  const { maakRandom } = await import("../js/loting.js");
-
-  const staat = store.maakStaat();
-  for (const speler of store.maakDemoSpelers(CONFIG.maxSpelers)) store.registreer(staat, speler);
-  competitie.startToernooi(staat, maakRandom(1));
-  for (const wedstrijd of competitie.wedstrijdenVan(staat.toernooi, "A", 1)) {
-    competitie.registreerUitslag(staat, wedstrijd.id, 6, 3);
-  }
-  store.opslaan(staat, localStorage);
-
   await import("../js/app.js");
+
   const tabs = elementen.get("tabs");
   const app = elementen.get("app");
 
   const toonTab = (tab) =>
     tabs.fire("click", { target: { closest: () => ({ dataset: { tab } }) } });
 
-  for (const tab of ["inschrijven", "deelnemers", "loting", "spelen", "speler", "finale"]) {
-    toonTab(tab);
-    assert.ok(app.innerHTML.length > 0, `leeg scherm: ${tab}`);
-    assert.ok(!app.innerHTML.includes("undefined"), `undefined in scherm: ${tab}`);
+  for (const scherm of SCHERMEN) {
+    toonTab(scherm);
+    assert.ok(app.innerHTML.length > 0, `leeg scherm: ${scherm}`);
+    assert.ok(!app.innerHTML.includes("undefined"), `undefined in scherm: ${scherm}`);
   }
 
-  const formulier = {
-    id: "inschrijf-form",
-    naam: { value: "Testspeler" },
-    leeftijd: { value: "30" },
-    geslacht: { value: "m" },
-    niveau: { value: "3" },
-    classList: { contains: () => false },
-  };
+  toonTab("klimmers");
+  app.fire("submit", {
+    preventDefault() {},
+    target: {
+      id: "klimmer-form",
+      classList: { contains: () => false },
+      naam: { value: "Nieuwe Klimmer" },
+      circuitId: { value: "oranje" },
+    },
+  });
 
-  toonTab("inschrijven");
-  app.fire("submit", { preventDefault() {}, target: formulier });
-
-  assert.ok(app.innerHTML.includes("Testspeler"));
-  assert.ok(app.innerHTML.includes("is ingeschreven"));
+  assert.ok(app.innerHTML.includes("Nieuwe Klimmer"), "de nieuwe klimmer staat in de lijst");
 });
