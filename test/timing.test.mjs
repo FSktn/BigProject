@@ -10,8 +10,8 @@ import {
   stopTimer,
   lopendeTijd,
   isDubbelklik,
-} from "../js/timing.js";
-import { CONFIG } from "../js/config.js";
+} from "../src/timing.js";
+import { CONFIG } from "../src/config.js";
 
 test("formatteert een tijd als m:ss.cc", () => {
   assert.equal(formatteerTijd(64370), "1:04.37");

@@ -54,7 +54,7 @@ export function maakApp() {
     res.sendFile(path.join(WORTEL, bestand), { headers: { "Cache-Control": "no-store" } });
 
   app.use("/css", express.static(path.join(WORTEL, "css"), zonderCache));
-  app.use("/js", express.static(path.join(WORTEL, "js"), zonderCache));
+  app.use("/src", express.static(path.join(WORTEL, "src"), zonderCache));
 
   app.get(["/", "/index.html"], (req, res) => {
     if (!req.sessie) return res.redirect("/login.html");

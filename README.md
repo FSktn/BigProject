@@ -68,16 +68,16 @@ login.html              inlog- en registratiepagina
 admin.html              beheeromgeving (alleen voor de beheerder)
 admin-login.html        aparte beheerderslogin
 css/style.css           styling
-js/config.js            constanten, circuits en datumnotatie
-js/store.js             klimmers, routes, pogingen, uitdagingen en opslag
-js/ranking.js           records, ranglijst en uitdagingstanden
-js/timing.js            timer en tijdnotatie
-js/serial.js            koppeling met de Arduino-knop
-js/app.js               interface en events
-js/api.js               communicatie met de server
-js/login.js             inlogformulier
-js/admin.js             beheeroverzicht
-js/admin-login.js       beheerderslogin
+src/config.js           constanten, circuits en datumnotatie
+src/store.js            klimmers, routes, pogingen, uitdagingen en opslag
+src/ranking.js          records, ranglijst en uitdagingstanden
+src/timing.js           timer en tijdnotatie
+src/serial.js           koppeling met de Arduino-knop
+src/app.js              interface en events
+src/api.js              communicatie met de server
+src/login.js            inlogformulier
+src/admin.js            beheeroverzicht
+src/admin-login.js      beheerderslogin
 server/index.js         Express-server
 server/db/              verbindingen met MySQL en MongoDB
 server/repositories/    queries per database
@@ -158,7 +158,7 @@ De pogingen verwijzen met `klimmerId` en `klimId` naar de lijsten in hetzelfde d
 
 ## Techniek
 
-De frontend is een statische webapp zonder buildstap. De server is een kleine Express-app die de bestanden serveert en de API aanbiedt. De kernlogica in `js/store.js`, `js/ranking.js` en `js/timing.js` is losgekoppeld van de interface, zodat dezelfde code in de browser en in Node getest kan worden.
+De frontend is een statische webapp zonder buildstap. De server is een kleine Express-app die de bestanden serveert en de API aanbiedt. De kernlogica in `src/store.js`, `src/ranking.js` en `src/timing.js` is losgekoppeld van de interface, zodat dezelfde code in de browser en in Node getest kan worden.
 
 De browser krijgt na het inloggen een httpOnly-sessiecookie. De server controleert die cookie bij elk verzoek tegen de `sessies`-tabel in MySQL. De klimgegevens worden via de API uit MongoDB geladen en na elke wijziging teruggeschreven. `localStorage` blijft in gebruik als lokale cache, zodat de app blijft werken als de server even wegvalt.
 

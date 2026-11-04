@@ -66,7 +66,7 @@ test("rendert alle boulder-schermen en voegt een klimmer toe", async () => {
   globalThis.document = document;
   globalThis.localStorage = localStorage;
 
-  await import("../js/app.js");
+  await import("../src/app.js");
 
   const tabs = elementen.get("tabs");
   const app = elementen.get("app");
