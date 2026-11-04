@@ -21,6 +21,17 @@ export function maakApp() {
 
   app.use(express.json({ limit: "2mb" }));
   app.use(cookieParser());
+
+  // Korte regel per verzoek, zodat je in de terminal ziet wat de browser doet.
+  app.use((req, res, next) => {
+    const start = Date.now();
+    res.on("finish", () => {
+      const duur = Date.now() - start;
+      console.log(`${res.statusCode} ${req.method} ${req.originalUrl} (${duur}ms)`);
+    });
+    next();
+  });
+
   app.use(laadSessie);
 
   app.get("/api/gezondheid", (req, res) => res.json({ ok: true }));
@@ -36,28 +47,34 @@ export function maakApp() {
   });
 
   // Alleen de map met styles en scripts wordt gedeeld, niet de servercode.
-  app.use("/css", express.static(path.join(WORTEL, "css")));
-  app.use("/js", express.static(path.join(WORTEL, "js")));
+  // no-store: de codespace-proxy bewaart bestanden anders te lang, waardoor je
+  // na een wijziging nog de oude versie te zien krijgt.
+  const zonderCache = { setHeaders: (res) => res.setHeader("Cache-Control", "no-store") };
+  const stuurPagina = (res, bestand) =>
+    res.sendFile(path.join(WORTEL, bestand), { headers: { "Cache-Control": "no-store" } });
+
+  app.use("/css", express.static(path.join(WORTEL, "css"), zonderCache));
+  app.use("/js", express.static(path.join(WORTEL, "js"), zonderCache));
 
   app.get(["/", "/index.html"], (req, res) => {
     if (!req.sessie) return res.redirect("/login.html");
-    return res.sendFile(path.join(WORTEL, "index.html"));
+    return stuurPagina(res, "index.html");
   });
 
   app.get("/login.html", (req, res) => {
     if (req.sessie) return res.redirect("/");
-    return res.sendFile(path.join(WORTEL, "login.html"));
+    return stuurPagina(res, "login.html");
   });
 
   app.get("/admin-login.html", (req, res) => {
     if (isBeheerder(req.sessie)) return res.redirect("/admin.html");
-    return res.sendFile(path.join(WORTEL, "admin-login.html"));
+    return stuurPagina(res, "admin-login.html");
   });
 
   app.get("/admin.html", (req, res) => {
     if (!req.sessie) return res.redirect("/admin-login.html");
     if (!isBeheerder(req.sessie)) return res.redirect("/");
-    return res.sendFile(path.join(WORTEL, "admin.html"));
+    return stuurPagina(res, "admin.html");
   });
 
   app.use((req, res) => res.status(404).type("text").send("Niet gevonden"));
