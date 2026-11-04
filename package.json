@@ -1,9 +1,9 @@
 {
-  "name": "king-of-the-court",
+  "name": "boulder-kingz",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Applicatie voor het King of the Court padeltoernooi van Padel Kingz",
+  "description": "Klimapp voor boulderhal Boulder Kingz: routes, tijden en uitdagingen",
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",

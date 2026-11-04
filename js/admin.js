@@ -51,20 +51,15 @@ function cijferKaart(label, waarde) {
   `;
 }
 
-function toernooiCel(toernooi) {
-  if (!toernooi) return `<span class="leeg">nog geen toernooi</span>`;
+function klimCel(gegevens) {
+  if (!gegevens) return `<span class="leeg">nog geen gegevens</span>`;
 
-  const status = toernooi.finaleKlaar
-    ? "finale gespeeld"
-    : toernooi.finaleBepaald
-      ? "finale bepaald"
-      : toernooi.spelers === 0
-        ? "leeg"
-        : "bezig";
+  const status = gegevens.pogingen === 0 ? "leeg" : "bezig";
 
   return `
-    ${toernooi.spelers} spelers &middot; ${toernooi.gespeeld}/${toernooi.wedstrijden} gespeeld
+    ${gegevens.klimmers} klimmers &middot; ${gegevens.klimmen} routes
     <br><span class="tag">${status}</span>
+    <span class="leeg">${gegevens.pogingen} pogingen</span>
   `;
 }
 
@@ -82,7 +77,7 @@ function render(overzicht) {
             gebruiker.rol === "admin" ? "beheerder" : "speler"
           }</span></td>
           <td>${gebruiker.actieveSessies}</td>
-          <td>${toernooiCel(gebruiker.toernooi)}</td>
+          <td>${klimCel(gebruiker.gegevens)}</td>
           <td>${datum(gebruiker.aangemaaktOp)}</td>
           <td>${
             gebruiker.id === beheerder.id
@@ -101,12 +96,13 @@ function render(overzicht) {
       ${cijferKaart("accounts", cijfers.gebruikers)}
       ${cijferKaart("beheerders", cijfers.beheerders)}
       ${cijferKaart("actieve sessies", cijfers.actieveSessies)}
-      ${cijferKaart("toernooien", cijfers.toernooien)}
+      ${cijferKaart("klimmers", cijfers.klimmers)}
+      ${cijferKaart("pogingen", cijfers.pogingen)}
     </section>
 
     <section class="card">
       <h2>Accounts</h2>
-      <p class="hint">Accounts staan in MySQL, de toernooistand van elke speler in MongoDB.</p>
+      <p class="hint">Accounts staan in MySQL, de bouldergegevens van elke gebruiker in MongoDB.</p>
       <table>
         <thead>
           <tr>
@@ -114,7 +110,7 @@ function render(overzicht) {
             <th>Gebruikersnaam</th>
             <th>Rol</th>
             <th>Sessies</th>
-            <th>Toernooi</th>
+            <th>Boulderen</th>
             <th>Aangemaakt</th>
             <th></th>
           </tr>
