@@ -1,17 +1,17 @@
-# King of the Court
+# Boulder Kingz
 
-Applicatie voor het King of the Court-padeltoernooi van Padel Kingz (project 2026#002). De app ondersteunt de hele organisatie: van inschrijving tot finale.
+Klimapp voor boulderhal Boulder Kingz in regio Gooi. Je houdt per klimmer bij welke routes zijn geklommen, hoe lang ze erover deden en wie bovenaan de ranglijst staat.
 
 ## Wat doet de app
 
 - Inloggen met een eigen account. In de topbalk staat wie je bent en met welke rol.
-- Inschrijven van maximaal 48 deelnemers en 2 reservespelers (naam, leeftijd, geslacht en speelniveau).
-- Automatische loting: twee groepen van 24, gebalanceerd op speelniveau en zoveel mogelijk gemengd op leeftijd en geslacht.
-- Per ronde spelen 24 spelers tegelijk op 6 banen, met wedstrijden van 20 minuten.
-- Na elke wedstrijd schuift de winnaar een baan op en de verliezer een baan terug. Op de nieuwe baan wisselen de spelers van medespeler.
-- Per speler is te zien wanneer, op welke baan en met wie wordt gespeeld, plus de uitslagen.
-- Uitslagen en klassement per groep, met een overzicht van alle gespeelde wedstrijden.
-- Finale: de winnaars van baan 1 van groep A en groep B spelen om de titel King of the Court.
+- Zes circuits met een eigen kleur en moeilijkheidsgraad, van groen (3–4) tot zwart (7A–7C).
+- Routes toevoegen met een naam, graad, kleur, wand en setter.
+- Een timer per poging, met handmatige invoer, de spatiebalk of een Arduino-knop.
+- Persoonlijke records en de snelste tijd per route.
+- Een ranglijst op punten per unieke route, met een filter per circuit.
+- Uitdagingen, zoals de slab van de week: de snelste tijd of de meeste toppen binnen een periode.
+- Competities waarin klimmers zich aanmelden en punten verzamelen.
 
 ## Snel starten
 
@@ -27,7 +27,7 @@ Dat start MySQL (poort 3306) en MongoDB (poort 27017). Daarna start je de app:
 npm start
 ```
 
-Open daarna http://localhost:8080. Je komt eerst op de inlogpagina. Log in met het standaard beheerdersaccount `admin` / `admin12345`, of maak een eigen account aan. Op het scherm Deelnemers staat een knop om snel 48 demo-spelers toe te voegen, zodat je de loting direct kunt uitproberen.
+Open daarna http://localhost:8080. Je komt eerst op de inlogpagina. Log in met het standaard beheerdersaccount `admin` / `admin12345`, of maak een eigen account aan. Op het scherm Vandaag staat een knop om voorbeelddata te laden, zodat je de ranglijst en de uitdagingen meteen kunt bekijken.
 
 Stoppen: `Ctrl+C` voor de app en `npm run db:stop` voor de databases.
 
@@ -37,7 +37,7 @@ Het beheer zit achter een eigen login, los van de spelerslogin:
 
 | Pagina | Wie |
 | --- | --- |
-| `login.html` | Iedereen, om in te loggen of een spelersaccount te maken |
+| `login.html` | Iedereen, om in te loggen of een account te maken |
 | `admin-login.html` | Alleen de beheerder |
 | `admin.html` | Alleen de beheerder |
 
@@ -45,8 +45,8 @@ Alleen accounts met de rol `admin` in MySQL komen door de beheerderslogin. Nieuw
 
 Op `admin.html` staat:
 
-- het aantal accounts, beheerders, actieve sessies en toernooien;
-- per account de rol, het aantal actieve sessies en de stand van het toernooi (spelers, gespeelde wedstrijden, finale);
+- het aantal accounts, beheerders, actieve sessies, klimmers en pogingen;
+- per account de rol, het aantal actieve sessies en de bouldergegevens (klimmers, routes, pogingen);
 - een knop om iemands sessies te beëindigen;
 - een formulier om je eigen beheerderswachtwoord te wijzigen.
 
@@ -58,7 +58,7 @@ De beheerder komt uit `.env` (`SEED_ADMIN_NAAM` en `SEED_ADMIN_WACHTWOORD`) en w
 npm test
 ```
 
-De tests dekken de inschrijving, de loting, de baanrotatie, het klassement, de finale en het renderen van alle schermen.
+De tests dekken de opslag van klimmers, routes en pogingen, de tijdnotatie en de timer, de ranglijst en de records, de beheerfuncties en het renderen van alle schermen.
 
 ## Projectstructuur
 
@@ -68,10 +68,11 @@ login.html              inlog- en registratiepagina
 admin.html              beheeromgeving (alleen voor de beheerder)
 admin-login.html        aparte beheerderslogin
 css/style.css           styling
-js/config.js            constanten en labels
-js/store.js             spelers, validatie en lokale opslag
-js/loting.js            groepen, teams en baanindeling
-js/competitie.js        rondes, baanrotatie, uitslagen, klassement en finale
+js/config.js            constanten, circuits en datumnotatie
+js/store.js             klimmers, routes, pogingen, uitdagingen en opslag
+js/ranking.js           records, ranglijst en uitdagingstanden
+js/timing.js            timer en tijdnotatie
+js/serial.js            koppeling met de Arduino-knop
 js/app.js               interface en events
 js/api.js               communicatie met de server
 js/login.js             inlogformulier
@@ -80,11 +81,11 @@ js/admin-login.js       beheerderslogin
 server/index.js         Express-server
 server/db/              verbindingen met MySQL en MongoDB
 server/repositories/    queries per database
-server/routes/          auth-, toernooi- en beheer-eindpunten
+server/routes/          auth-, staat- en beheer-eindpunten
 server/middleware/      sessiecontrole
 server/lib/             wachtwoordhashes, tokens en validatie
 test/                   geautomatiseerde tests
-docs/                   projectplan, ontwerp, prototype, logboek en evaluatie
+docs/                   projectdocumentatie
 docker-compose.yml      MySQL en MongoDB
 ```
 
@@ -95,7 +96,7 @@ De applicatie heeft twee soorten gegevens die heel verschillend zijn. Daarom is 
 | Onderdeel | Database | Waarom |
 | --- | --- | --- |
 | Login, accounts en sessies | **MySQL** (relationeel) | Vaste structuur met unieke gebruikersnamen, rollen en sessies die aan een gebruiker hangen. Dat vraagt om kolommen, constraints en foreign keys. |
-| Spelers, loting, wedstrijden en uitslagen | **MongoDB** (document) | Diep geneste gegevens die per ronde veranderen. Een hele toernooistand is één document dat in één keer gelezen en geschreven wordt. |
+| Klimmers, routes, pogingen en uitdagingen | **MongoDB** (document) | Lijsten die bij één gebruiker horen en altijd in hun geheel gelezen en geschreven worden. Een hele klimstaat is één document, zonder joins over meerdere tabellen. |
 
 ### MySQL: `kotc_auth`
 
@@ -111,25 +112,25 @@ aangemaakt_op
 
 De foreign key met `ON DELETE CASCADE` zorgt ervoor dat sessies automatisch verdwijnen als een account wordt verwijderd. Wachtwoorden worden opgeslagen als scrypt-hash met een eigen salt per wachtwoord.
 
-### MongoDB: `kotc.toernooien`
+### MongoDB: `kotc.staten`
 
-Eén document per gebruiker, met daarin de hele toernooistand:
+Eén document per gebruiker, met daarin de hele klimstaat:
 
 ```
 {
   eigenaarId,
-  spelers: [ { id, naam, leeftijd, geslacht, niveau } ],
-  toernooi: {
-    groepen: { A: [id], B: [id] },
-    wedstrijden: [ { id, groep, ronde, baan, teamA: [id, id], teamB: [id, id], scoreA, scoreB } ],
-    finale: { teamA, teamB, scoreA, scoreB }
-  },
+  klimmers:  [ { id, naam, circuitId, sinds } ],
+  klimmen:   [ { id, naam, graad, circuitId, wand, setter, vanDeMaand } ],
+  pogingen:  [ { id, klimmerId, klimId, tijdMs, bron, datum } ],
+  uitdagingen: [ { id, titel, klimId, type, start, eind } ],
+  competities: [ { id, naam, start, eind, deelnemers, klimIds } ],
+  lopendeTimer,
   volgendeId,
   bijgewerktOp
 }
 ```
 
-De lijst met wedstrijden is diep genest en groeit per ronde. In een relationele database zou dat een extra tabel met een join per wedstrijd opleveren, terwijl de app altijd de hele stand in één keer nodig heeft. Daarom staat dit deel in MongoDB.
+De pogingen verwijzen met `klimmerId` en `klimId` naar de lijsten in hetzelfde document. Omdat de app altijd de hele staat in één keer nodig heeft, is dit één document in plaats van vier tabellen met joins.
 
 ## API
 
@@ -157,8 +158,8 @@ De lijst met wedstrijden is diep genest en groeit per ronde. In een relationele 
 
 ## Techniek
 
-De frontend is een statische webapp zonder buildstap. De server is een kleine Express-app die de bestanden serveert en de API aanbiedt. De kernlogica in `js/store.js`, `js/loting.js` en `js/competitie.js` is nog steeds losgekoppeld van de interface, zodat dezelfde code in de browser en in Node getest kan worden.
+De frontend is een statische webapp zonder buildstap. De server is een kleine Express-app die de bestanden serveert en de API aanbiedt. De kernlogica in `js/store.js`, `js/ranking.js` en `js/timing.js` is losgekoppeld van de interface, zodat dezelfde code in de browser en in Node getest kan worden.
 
-De browser krijgt na het inloggen een httpOnly-sessiecookie. De server controleert die cookie bij elk verzoek tegen de `sessies`-tabel in MySQL. De toernooigegevens worden via de API uit MongoDB geladen en na elke wijziging teruggeschreven. `localStorage` blijft in gebruik als lokale cache, zodat de app blijft werken als de server even wegvalt.
+De browser krijgt na het inloggen een httpOnly-sessiecookie. De server controleert die cookie bij elk verzoek tegen de `sessies`-tabel in MySQL. De klimgegevens worden via de API uit MongoDB geladen en na elke wijziging teruggeschreven. `localStorage` blijft in gebruik als lokale cache, zodat de app blijft werken als de server even wegvalt.
 
 De server deelt alleen de mappen `css` en `js`. De servercode en het `.env`-bestand zijn niet via de browser bereikbaar.
