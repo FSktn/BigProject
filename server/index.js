@@ -91,7 +91,7 @@ export async function start() {
 
   const app = maakApp();
   const server = app.listen(SERVER_CONFIG.poort, () => {
-    console.log(`[server] King of the Court draait op http://localhost:${SERVER_CONFIG.poort}`);
+    console.log(`[server] Boulder Kingz draait op http://localhost:${SERVER_CONFIG.poort}`);
   });
 
   const stop = async () => {

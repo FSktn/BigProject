@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { vereisLogin } from "../middleware/auth.js";
 import { valideerStaat } from "../lib/validatie.js";
-import { haalStaat, bewaarStaat, wisStaat } from "../repositories/toernooi.js";
+import { haalStaat, bewaarStaat, wisStaat } from "../repositories/staat.js";
 
 export const staatRouter = Router();
 

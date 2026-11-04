@@ -2,7 +2,7 @@ import { Router } from "express";
 import { vereisAdmin } from "../middleware/auth.js";
 import { haalGebruikersOverzicht } from "../repositories/gebruikers.js";
 import { telActieveSessies, verwijderSessiesVanGebruiker } from "../repositories/sessies.js";
-import { haalAlleToernooien } from "../repositories/toernooi.js";
+import { haalAlleStaten } from "../repositories/staat.js";
 
 export const adminRouter = Router();
 
@@ -11,13 +11,13 @@ adminRouter.use(vereisAdmin);
 
 adminRouter.get("/overzicht", async (req, res, next) => {
   try {
-    const [gebruikers, actieveSessies, toernooien] = await Promise.all([
+    const [gebruikers, actieveSessies, staten] = await Promise.all([
       haalGebruikersOverzicht(),
       telActieveSessies(),
-      haalAlleToernooien(),
+      haalAlleStaten(),
     ]);
 
-    const toernooiPerGebruiker = new Map(toernooien.map((t) => [t.eigenaarId, t]));
+    const staatPerGebruiker = new Map(staten.map((staat) => [staat.eigenaarId, staat]));
 
     return res.json({
       beheerder: req.sessie.gebruiker,
@@ -25,11 +25,12 @@ adminRouter.get("/overzicht", async (req, res, next) => {
         gebruikers: gebruikers.length,
         beheerders: gebruikers.filter((g) => g.rol === "admin").length,
         actieveSessies,
-        toernooien: toernooien.length,
+        klimmers: staten.reduce((totaal, staat) => totaal + staat.klimmers, 0),
+        pogingen: staten.reduce((totaal, staat) => totaal + staat.pogingen, 0),
       },
       gebruikers: gebruikers.map((gebruiker) => ({
         ...gebruiker,
-        toernooi: toernooiPerGebruiker.get(gebruiker.id) ?? null,
+        gegevens: staatPerGebruiker.get(gebruiker.id) ?? null,
       })),
     });
   } catch (fout) {

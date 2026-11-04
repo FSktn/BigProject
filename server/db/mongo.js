@@ -24,7 +24,7 @@ export async function verbindMongo(pogingen = 30, wachttijdMs = 1000) {
 }
 
 async function maakIndexen() {
-  await database.collection("toernooien").createIndex({ eigenaarId: 1 }, { unique: true });
+  await database.collection("staten").createIndex({ eigenaarId: 1 }, { unique: true });
 }
 
 export function mongoDb() {

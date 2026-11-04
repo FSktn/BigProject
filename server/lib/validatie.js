@@ -36,10 +36,18 @@ export function valideerRegistratie({ gebruikersnaam, wachtwoord, rol }) {
   return null;
 }
 
+const STAAT_LIJSTEN = ["klimmers", "klimmen", "pogingen", "uitdagingen", "competities"];
+
 export function valideerStaat(staat) {
   if (!staat || typeof staat !== "object" || Array.isArray(staat))
-    return "Ongeldige toernooigegevens.";
-  if (!Array.isArray(staat.spelers)) return "De spelerslijst ontbreekt.";
+    return "Ongeldige gegevens.";
+
+  for (const veld of STAAT_LIJSTEN) {
+    if (staat[veld] !== undefined && !Array.isArray(staat[veld]))
+      return `Het veld ${veld} moet een lijst zijn.`;
+  }
+
+  if (!Array.isArray(staat.klimmers)) return "De klimmerslijst ontbreekt.";
   return null;
 }
 
