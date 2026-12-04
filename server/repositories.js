@@ -2,10 +2,6 @@
 import { maakPool, mongoDb } from "./db.js";
 import { LOCATIES, STANDAARD_LOCATIE, normaliseerStaat } from "../src/model.js";
 
-/* ------------------------------------------------------------------ */
-/* Gebruikers                                                          */
-/* ------------------------------------------------------------------ */
-
 // zoekt een gebruiker op gebruikersnaam
 export async function zoekGebruikerOpNaam(gebruikersnaam) {
   const [rijen] = await maakPool().query(
@@ -64,10 +60,6 @@ export async function wijzigWachtwoord(gebruikerId, wachtwoordHash) {
   ]);
 }
 
-/* ------------------------------------------------------------------ */
-/* Sessies                                                             */
-/* ------------------------------------------------------------------ */
-
 // bewaart een nieuwe sessie
 export async function maakSessie({ token, gebruikerId, verlooptOp }) {
   await maakPool().query(
@@ -116,10 +108,6 @@ export async function verwijderSessiesVanGebruiker(gebruikerId) {
   ]);
   return uitkomst.affectedRows;
 }
-
-/* ------------------------------------------------------------------ */
-/* Klimstaat in mongodb                                                */
-/* ------------------------------------------------------------------ */
 
 const COLLECTIE = "staten";
 const LIJSTEN = ["klimmers", "klimmen", "pogingen", "uitdagingen", "competities"];
@@ -201,10 +189,7 @@ export async function haalAlleStaten() {
   }));
 }
 
-/* ------------------------------------------------------------------ */
-/* Rapportagequeries                                                   */
-/* ------------------------------------------------------------------ */
-
+// Rapport 1: de ranglijst per locatie (toppen en punten per klimmer).
 const RANGLIJST_PER_LOCATIE = `
   SELECT l.naam AS locatie,
          k.naam AS klimmer,
@@ -224,6 +209,7 @@ const RANGLIJST_PER_LOCATIE = `
   LIMIT 50
 `;
 
+// Rapport 2: de routes waarop de meeste pogingen zijn gedaan.
 const DRUKSTE_ROUTES = `
   SELECT l.naam AS locatie,
          r.naam AS route,
@@ -249,6 +235,7 @@ const DRUKSTE_ROUTES = `
   LIMIT 50
 `;
 
+// Rapport 3: per competitie het aantal deelnemers en pogingen.
 const COMPETITIE_OVERZICHT = `
   SELECT c.naam AS competitie,
          COUNT(DISTINCT cd.klimmer_id) AS deelnemers,
@@ -272,6 +259,7 @@ const COMPETITIE_OVERZICHT = `
   LIMIT 50
 `;
 
+// Rapport 4: per locatie de klimmer met de meeste toppen.
 const TOP_KLIMMER_PER_LOCATIE = `
   SELECT l.naam AS locatie,
          (
@@ -332,10 +320,6 @@ export async function haalRapport() {
     topKlimmerPerLocatie: topKlimmers[0].map(normaliseerRij),
   };
 }
-
-/* ------------------------------------------------------------------ */
-/* Projectie naar mysql                                                */
-/* ------------------------------------------------------------------ */
 
 const LOCATIE_IDS = new Set(LOCATIES.map((locatie) => locatie.id));
 

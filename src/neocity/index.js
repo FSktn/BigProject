@@ -19,10 +19,6 @@ import { gsap } from "gsap";
 
 const html = htm.bind(React.createElement);
 
-/* ------------------------------------------------------------------ */
-/* Three.js-scene                                                      */
-/* ------------------------------------------------------------------ */
-
 // bouwt de three.js-scene met de boulders
 function bouwScene(container, { routes, circuits, onSelect }) {
   const breedte = Math.max(320, container.clientWidth || 640);
@@ -244,10 +240,6 @@ function bouwScene(container, { routes, circuits, onSelect }) {
   return { zetSelectie, dispose };
 }
 
-/* ------------------------------------------------------------------ */
-/* React-componenten                                                   */
-/* ------------------------------------------------------------------ */
-
 // maakt de knoppen om een locatie te kiezen
 function LocatieKiezer({ locaties, waarde, onChange }) {
   return html`
@@ -458,10 +450,6 @@ function NeoCityApp({ locaties, circuits, routes, locatieId, onLocatie }) {
     </div>
   `;
 }
-
-/* ------------------------------------------------------------------ */
-/* Mount/unmount                                                       */
-/* ------------------------------------------------------------------ */
 
 let actieveRoot = null;
 

@@ -25,7 +25,7 @@ import {
   normaliseerStaat,
   maakDemoData,
 } from "./model.js";
-import { laadStaatVanServer, bewaarStaatOpServer, logUit, haalHuidigeGebruiker } from "./model.js";
+import { haalStaat, bewaarStaat, uitloggen, huidigeGebruiker } from "./model.js";
 import {
   esc,
   formulierId,
@@ -96,10 +96,6 @@ const klimOpties = (geselecteerd = gekozenKlimId) =>
 
 const app = document.getElementById("app");
 
-/* ------------------------------------------------------------------ */
-/* Helpers                                                             */
-/* ------------------------------------------------------------------ */
-
 // plant opslaan op de server
 function bewaar() {
   planServerSync();
@@ -111,7 +107,7 @@ function planServerSync() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     try {
-      await bewaarStaatOpServer(staat);
+      await bewaarStaat(staat);
     } catch (fout) {
       zetMelding(`Niet op de server opgeslagen: ${fout.message}`, "fout");
       render();
@@ -129,10 +125,6 @@ function meldingHtml() {
   if (!melding) return "";
   return `<div class="melding ${melding.type}" role="status">${esc(melding.tekst)}</div>`;
 }
-
-/* ------------------------------------------------------------------ */
-/* Render & events                                                     */
-/* ------------------------------------------------------------------ */
 
 const views = {
   vandaag: renderVandaag,
@@ -528,7 +520,7 @@ document.addEventListener("click", (event) => {
   const actie = knop.dataset.action;
 
   if (actie === "uitloggen") {
-    logUit()
+    uitloggen()
       .catch(() => {})
       .finally(() => window.location.replace("login.html"));
     return;
@@ -751,10 +743,10 @@ render();
 // haalt de gebruiker en de staat van de server op
 async function startSessie() {
   try {
-    const { gebruiker: ingelogde } = await haalHuidigeGebruiker();
+    const { gebruiker: ingelogde } = await huidigeGebruiker();
     gebruiker = ingelogde;
 
-    const serverStaat = await laadStaatVanServer();
+    const { staat: serverStaat } = await haalStaat();
     if (serverStaat && (serverStaat.klimmers?.length || serverStaat.klimmen?.length)) {
       staat = normaliseerStaat(serverStaat);
       wisSelecties();

@@ -38,10 +38,6 @@ import {
   verwijderCompetitie,
 } from "../src/model.js";
 
-/* ------------------------------------------------------------------ */
-/* Auth                                                                */
-/* ------------------------------------------------------------------ */
-
 export const authRouter = Router();
 
 // zet de sessiecookie
@@ -178,10 +174,6 @@ authRouter.put("/wachtwoord", vereisLogin, async (req, res, next) => {
   }
 });
 
-/* ------------------------------------------------------------------ */
-/* Klimstaat                                                           */
-/* ------------------------------------------------------------------ */
-
 export const staatRouter = Router();
 
 staatRouter.use(vereisLogin);
@@ -233,10 +225,6 @@ staatRouter.delete("/", async (req, res, next) => {
     return next(fout);
   }
 });
-
-/* ------------------------------------------------------------------ */
-/* Beheer                                                              */
-/* ------------------------------------------------------------------ */
 
 export const adminRouter = Router();
 
@@ -300,12 +288,9 @@ adminRouter.post("/gebruikers/:id/uitloggen", async (req, res, next) => {
   }
 });
 
-/* ------------------------------------------------------------------ */
-/* Losse crud op de collecties                                         */
-/* ------------------------------------------------------------------ */
-
 export const dataRouter = Router();
 
+// Koppelt de naam uit de url (klimmers, klimmen, ...) aan de functies van de klimstaat.
 const SOORTEN = {
   klimmers: {
     maak: registreerKlimmer,
@@ -334,6 +319,7 @@ const SOORTEN = {
   },
 };
 
+// Alles onder /api/data is alleen bereikbaar met een sessie.
 dataRouter.use(vereisLogin);
 
 // kiest de collectie uit de url
@@ -425,10 +411,6 @@ dataRouter.delete("/:soort/:id", kiesSoort, async (req, res, next) => {
     return next(fout);
   }
 });
-
-/* ------------------------------------------------------------------ */
-/* Auth-hulpfuncties (voorheen server/lib.js)                          */
-/* ------------------------------------------------------------------ */
 
 const scrypt = promisify(scryptCallback);
 const SLEUTEL_LENGTE = 64;

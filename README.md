@@ -67,12 +67,12 @@ MONGODB_DATABASE=kotc
 - **ES6**: de frontend gebruikt ES-modules, `const`/`let`, arrow functions, `async`/`await`, dynamische `import()` en destructuring.
 - **SCSS**: de NeoCity-styling staat in `scss/neocity.scss` en wordt met de Sass-compiler naar `css/neocity.css` gebouwd (`npm run build:css`).
 - **React**: NeoCity bestaat uit meerdere componenten (`NeoCityApp`, `LocatieKiezer`, `CircuitLegenda`, `Scene3D`, `RouteLijst`, `InfoPane`). Locatie, circuit en geselecteerde route zijn React-state en worden als props doorgegeven.
-- De schermen en gedeelde hulpfuncties staan in `src/views.js`. De datalaag en de pure logica (opslag, ranking, tijd) staan samen in `src/model.js`. `src/app.js` houdt alleen de state, het renderen en de events over.
+- De schermen en gedeelde hulpfuncties staan in `src/views/` (`schermen.js`, `routes.js`, `sessies.js`, `beheer.js`). De pure logica staat in `src/model/` (`basis.js`, `staat.js`, `kern.js`); `src/model.js` en `src/views.js` zijn alleen importpunten. `src/app.js` houdt de state, het renderen en de events over.
 - De rest van de interface is logisch opgebouwd uit schermen (Vandaag, Routes, Timer, Ranking, Uitdagingen, Competities, Klimmers, NeoCity) en ondersteunt de volledige functionaliteit.
 
 ### Program
 
-- Alle formulieren worden gevalideerd voordat er iets wordt opgeslagen: verplichte velden, lengtes, dubbele namen, geldige circuits, locaties, datums en tijden. De validatie staat in `src/model.js`.
+- Alle formulieren worden gevalideerd voordat er iets wordt opgeslagen: verplichte velden, lengtes, dubbele namen, geldige circuits, locaties, datums en tijden. De validatie staat in `src/model/staat.js`.
 - De gebruiker krijgt feedback via meldingen (succes en fout), bijvoorbeeld bij een nieuwe persoonlijk record of een ongeldige tijd.
 - De gebruiker kan routes, klimmers, uitdagingen, competities en pogingen verwijderen. Verwijderen werkt door in de afhankelijke gegevens (pogingen, deelnemers, uitdagingen).
 - Bij bewerken wordt het formulier voorgevuld met de bestaande gegevens. Na opslaan wordt het bestaande item aangepast via `wijzigKlimmer`, `wijzigKlim`, `wijzigUitdaging` en `wijzigCompetitie`, niet toegevoegd als nieuw item.
@@ -140,9 +140,11 @@ admin-login.html        aparte beheerderslogin
 css/style.css           styling van de app
 css/neocity.css         gecompileerde SCSS voor NeoCity
 scss/neocity.scss       SCSS-bron van de NeoCity-styling
-src/model.js            constanten, tijd, opslag, ranking en datalaag
+src/model/              basis (constanten, tijd, Arduino), staat (CRUD, demo), kern (stats, API)
+src/model.js            importpunt dat de modelbestanden samenbrengt
 src/app.js              state, render en events
-src/views.js            alle schermen en hulpfuncties
+src/views/              schermen, routes, sessies en beheer
+src/views.js            importpunt dat de schermen samenbrengt
 src/pages.js            login-, beheerderslogin- en beheerscherm
 src/neocity/index.js    React + Three.js + GSAP-scene
 server/index.js         Express-server
@@ -159,8 +161,8 @@ docker-compose.yml      MySQL en MongoDB
 **Scripting** is code die iets uitvoert. **Data** is wat bewaard, getoond of als
 inhoud gebruikt wordt.
 
-| Bestand of map | Deel | Wat het is |
-| --- | --- | --- |
+| Bestand of/`, `src/model.js` | scripting | constanten, tijd, opslag, ranking en alle `fetch`-aanroepen (per onderwerp gesplitst) |
+| `src/app.js`, `src/views/ --- |
 | `src/model.js` | scripting | constanten, tijd, opslag, ranking en alle `fetch`-aanroepen |
 | `src/app.js`, `src/views.js`, `src/pages.js` | scripting | state, render, schermen, events en login/beheer |
 | `src/neocity/index.js` | scripting | React-, Three.js- en GSAP-code |

@@ -1,14 +1,14 @@
 // login- en beheerdersloginpagina
 import {
-  logIn,
-  registreerAccount,
-  haalHuidigeGebruiker,
-  logInAlsBeheerder,
-  laadOverzicht,
-  beeindigSessiesVan,
-  laadRapport,
-  wijzigEigenWachtwoord,
-  logUit,
+  login,
+  registreer,
+  huidigeGebruiker,
+  adminLogin,
+  haalBeheerOverzicht,
+  beeindigSessies,
+  haalRapport,
+  wijzigWachtwoord,
+  uitloggen,
 } from "./model.js";
 
 const melding = document.getElementById("auth-melding");
@@ -61,9 +61,9 @@ if (loginFormulier) {
 
     try {
       if (modus === "login") {
-        await logIn(gebruikersnaam, wachtwoord);
+        await login(gebruikersnaam, wachtwoord);
       } else {
-        await registreerAccount(gebruikersnaam, wachtwoord);
+        await registreer(gebruikersnaam, wachtwoord);
       }
       window.location.replace("index.html");
     } catch (fout) {
@@ -73,7 +73,7 @@ if (loginFormulier) {
   });
 
   // wie al ingelogd is, gaat direct door naar de app
-  haalHuidigeGebruiker()
+  huidigeGebruiker()
     .then(() => window.location.replace("index.html"))
     .catch(() => {});
 }
@@ -94,7 +94,7 @@ if (beheerFormulier) {
     toonMelding(null);
 
     try {
-      await logInAlsBeheerder(gebruikersnaam, wachtwoord);
+      await adminLogin(gebruikersnaam, wachtwoord);
       window.location.replace("admin.html");
     } catch (fout) {
       toonMelding(fout.message);
@@ -103,7 +103,7 @@ if (beheerFormulier) {
   });
 
   // een beheerder die al is ingelogd gaat direct door
-  haalHuidigeGebruiker()
+  huidigeGebruiker()
     .then(({ gebruiker }) => {
       if (gebruiker?.rol === "admin") window.location.replace("admin.html");
     })
@@ -327,8 +327,8 @@ function rapportHtml(rapport) {
 async function laad() {
   try {
     const [overzicht, rapport] = await Promise.all([
-      laadOverzicht(),
-      laadRapport().catch(() => null),
+      haalBeheerOverzicht(),
+      haalRapport().catch(() => null),
     ]);
     render(overzicht, rapport);
   } catch (fout) {
@@ -347,7 +347,7 @@ root.addEventListener("click", async (event) => {
 
   knop.disabled = true;
   try {
-    const { beeindigd } = await beeindigSessiesVan(Number(knop.dataset.id));
+    const { beeindigd } = await beeindigSessies(Number(knop.dataset.id));
     zetMelding(`${beeindigd} sessie(s) beëindigd.`);
   } catch (fout) {
     zetMelding(fout.message, "fout");
@@ -365,7 +365,7 @@ root.addEventListener("submit", async (event) => {
   knop.disabled = true;
 
   try {
-    await wijzigEigenWachtwoord(formulier.huidig.value, formulier.nieuw.value);
+    await wijzigWachtwoord(formulier.huidig.value, formulier.nieuw.value);
     zetMelding("Wachtwoord gewijzigd.");
   } catch (fout) {
     zetMelding(fout.message, "fout");
@@ -375,7 +375,7 @@ root.addEventListener("submit", async (event) => {
 
 // logt de beheerder uit
 document.getElementById("uitlog-knop").addEventListener("click", () => {
-  logUit()
+  uitloggen()
     .catch(() => {})
     .finally(() => window.location.replace("admin-login.html"));
 });

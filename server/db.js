@@ -111,8 +111,10 @@ async function zaaiReferentiedata(db) {
  * - de kolommen hebben een passend datatype.
  */
 export async function initialiseerSchema() {
+  // Tabellen worden alleen aangemaakt als ze nog niet bestaan; bestaande data blijft staan.
   const db = maakPool();
 
+  // gebruikers: de accounts. De hash is het versleutelde wachtwoord, nooit het wachtwoord zelf.
   await db.query(`
     CREATE TABLE IF NOT EXISTS gebruikers (
       id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -126,6 +128,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // sessies: één rij per ingelogde browser. Het token staat in de cookie.
   await db.query(`
     CREATE TABLE IF NOT EXISTS sessies (
       token CHAR(64) NOT NULL PRIMARY KEY,
@@ -143,6 +146,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // locaties: de boulderhallen. Elke route hoort bij één locatie.
   await db.query(`
     CREATE TABLE IF NOT EXISTS locaties (
       id VARCHAR(20) NOT NULL PRIMARY KEY,
@@ -168,6 +172,7 @@ export async function initialiseerSchema() {
     );
   }
 
+  // circuits: de kleuren met hun graden en punten. Dit is vaste referentiedata.
   await db.query(`
     CREATE TABLE IF NOT EXISTS circuits (
       id VARCHAR(20) NOT NULL PRIMARY KEY,
@@ -183,6 +188,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // klimmers: de leden per gebruiker. De combinatie gebruiker_id + id is de sleutel.
   await db.query(`
     CREATE TABLE IF NOT EXISTS klimmers (
       gebruiker_id INT UNSIGNED NOT NULL,
@@ -202,6 +208,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // routes: de klimroutes per locatie en circuit.
   await db.query(`
     CREATE TABLE IF NOT EXISTS routes (
       gebruiker_id INT UNSIGNED NOT NULL,
@@ -230,6 +237,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // pogingen: elke gelogde tijd van een klimmer op een route.
   await db.query(`
     CREATE TABLE IF NOT EXISTS pogingen (
       gebruiker_id INT UNSIGNED NOT NULL,
@@ -255,6 +263,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // uitdagingen: een challenge op één route met een start- en einddatum.
   await db.query(`
     CREATE TABLE IF NOT EXISTS uitdagingen (
       gebruiker_id INT UNSIGNED NOT NULL,
@@ -276,6 +285,7 @@ export async function initialiseerSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
 
+  // competities: een wedstrijd met een periode en een set routes.
   await db.query(`
     CREATE TABLE IF NOT EXISTS competities (
       gebruiker_id INT UNSIGNED NOT NULL,

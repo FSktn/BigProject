@@ -104,9 +104,9 @@ flowchart TB
 
 | Bestand | Verantwoordelijkheid |
 | --- | --- |
-| `src/model.js` | Constanten, locaties, circuits, tijdnotatie, klimstaat, ranking, uitdagingen, competities en alle `fetch`-aanroepen |
+| `src/model/` + `src/model.js` | Constanten, tijd, Arduino, klimstaat, voorbeelddata, ranking, competities en alle `fetch`-aanroepen, verdeeld over 3 bestanden |
 | `src/app.js` | State, renderen, tabs, formulieren, timer, toetsenbord en Arduino |
-| `src/views.js` | Alle schermen en gedeelde hulpfuncties zoals `esc`, `circuitChip` en `filterBalk` |
+| `src/views/` + `src/views.js` | Alle schermen en gedeelde hulpfuncties, verdeeld over 4 bestanden (schermen, routes, sessies, beheer) |
 | `src/pages.js` | Login, beheerderslogin en het beheerdashboard |
 | `src/neocity/index.js` | React-componenten, Three.js-scene en GSAP-animaties |
 | `css/style.css` | Styling van de hoofdapp |

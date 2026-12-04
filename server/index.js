@@ -61,27 +61,32 @@ export function maakApp() {
   app.use("/css", express.static(path.join(WORTEL, "css"), zonderCache));
   app.use("/src", express.static(path.join(WORTEL, "src"), zonderCache));
 
+  // de hoofdpagina: alleen voor ingelogde gebruikers
   app.get(["/", "/index.html"], laadSessie, (req, res) => {
     if (!req.sessie) return res.redirect("/login.html");
     return stuurPagina(res, "index.html");
   });
 
+  // inlogpagina; ben je al ingelogd, dan ga je direct naar de app
   app.get("/login.html", laadSessie, (req, res) => {
     if (req.sessie) return res.redirect("/");
     return stuurPagina(res, "login.html");
   });
 
+  // aparte inlogpagina voor de beheerder
   app.get("/admin-login.html", laadSessie, (req, res) => {
     if (isBeheerder(req.sessie)) return res.redirect("/admin.html");
     return stuurPagina(res, "admin-login.html");
   });
 
+  // beheeromgeving: alleen bereikbaar met de rol admin
   app.get("/admin.html", laadSessie, (req, res) => {
     if (!req.sessie) return res.redirect("/admin-login.html");
     if (!isBeheerder(req.sessie)) return res.redirect("/");
     return stuurPagina(res, "admin.html");
   });
 
+  // alles wat hierboven niet is afgehandeld, bestaat niet
   app.use((req, res) => res.status(404).type("text").send("Niet gevonden"));
 
   // vangt onverwachte fouten op
