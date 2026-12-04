@@ -1,0 +1,278 @@
+// ---------------------------------------------------------------------------
+// NeoCity-styling
+//
+// Dit is de enige plek met SCSS. De rest van de app gebruikt het bestaande
+// stylesheet `css/style.css`. De variabelen sluiten aan op de ontwerptokens
+// (--ink, --lime, --surface) die daar al zijn gedefinieerd.
+// ---------------------------------------------------------------------------
+
+$neon: #c9ef5f;
+$ink: #10241d;
+$surface: #10241d;
+$panel: rgba(255, 254, 251, 0.06);
+$lijn: rgba(245, 242, 234, 0.16);
+$tekst: #f9f6ee;
+$muted: rgba(249, 246, 238, 0.62);
+
+@mixin kaart($padding: 16px) {
+  padding: $padding;
+  border: 1px solid $lijn;
+  border-radius: 16px;
+  background: $panel;
+}
+
+.neocity {
+  display: grid;
+  gap: 18px;
+
+  &-balk {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &-locaties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &-locatie {
+    display: grid;
+    gap: 1px;
+    padding: 9px 14px;
+    border: 1px solid $lijn;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: $tekst;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+
+    strong {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    span {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+
+    &:hover {
+      border-color: rgba($neon, 0.55);
+    }
+
+    &.is-actief {
+      border-color: $neon;
+      background: rgba($neon, 0.14);
+    }
+  }
+
+  &-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid $lijn;
+    border-radius: 999px;
+    background: transparent;
+    color: $tekst;
+    font-family: var(--body);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+
+    small {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: $muted;
+    }
+
+    &-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--c, $neon);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+    }
+
+    &:hover {
+      border-color: rgba($neon, 0.5);
+    }
+
+    &.is-actief {
+      border-color: rgba($neon, 0.8);
+      background: rgba($neon, 0.14);
+    }
+  }
+
+  &-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-scene {
+    position: relative;
+    min-height: 360px;
+    border: 1px solid $lijn;
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 70% 0%, #18382c 0%, $surface 62%);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
+
+    canvas {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &-zij {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  &-info {
+    @include kaart(18px);
+    background: linear-gradient(160deg, rgba($neon, 0.1), rgba(255, 255, 255, 0.03) 60%);
+  }
+
+  &-eyebrow {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $neon;
+  }
+
+  &-info h3 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  &-meta {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+
+    div {
+      display: grid;
+      gap: 1px;
+    }
+
+    dt {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: $tekst;
+    }
+  }
+
+  &-hint,
+  &-leeg {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: $muted;
+  }
+
+  &-routes {
+    display: grid;
+    gap: 6px;
+    max-height: 300px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &-route {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 9px 12px;
+    border: 1px solid $lijn;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    color: $tekst;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+
+    &:hover {
+      border-color: rgba($neon, 0.5);
+      transform: translateX(2px);
+    }
+
+    &.is-actief {
+      border-color: $neon;
+      background: rgba($neon, 0.12);
+    }
+
+    &-kleur {
+      width: 8px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--c, $neon);
+    }
+
+    &-naam {
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &-graad {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: $muted;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neocity-route,
+  .neocity-locatie,
+  .neocity-chip {
+    transition: none;
+  }
+}
