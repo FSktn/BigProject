@@ -3,23 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>King of the Court | Padel Kingz</title>
+    <title>Boulder Kingz | Boulderhal</title>
+    <link rel="icon" href="data:,">
+    <meta name="theme-color" content="#10261f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="topbar">
-        <h1>King of the Court</h1>
-        <p class="sub">Toernooiapp van Padel Kingz</p>
-        <nav id="tabs">
-            <button data-tab="inschrijven" class="active">Inschrijven</button>
-            <button data-tab="deelnemers">Deelnemers</button>
-            <button data-tab="loting">Loting</button>
-            <button data-tab="spelen">Spelen</button>
-            <button data-tab="speler">Mijn schema</button>
-            <button data-tab="finale">Finale</button>
+        <div class="kop">
+            <span class="merk" aria-hidden="true">PK</span>
+            <div>
+                <h1>Boulder <em>Kingz</em></h1>
+                <p class="sub">Boulderhal <span aria-hidden="true">/</span> Regio Gooi</p>
+            </div>
+            <div id="account" class="account"></div>
+        </div>
+        <nav id="tabs" aria-label="Schermen">
+            <button data-tab="vandaag" class="active">Vandaag</button>
+            <button data-tab="klimmen">Routes</button>
+            <button data-tab="timer">Timer</button>
+            <button data-tab="ranking">Ranking</button>
+            <button data-tab="uitdagingen">Uitdagingen</button>
+            <button data-tab="competities">Competities</button>
+            <button data-tab="klimmers">Klimmers</button>
         </nav>
     </header>
     <main id="app"></main>
-    <script type="module" src="js/app.js"></script>
+    <script type="module" src="src/app.js"></script>
 </body>
 </html>
