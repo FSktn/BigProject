@@ -35,7 +35,10 @@ export function renderVandaag(ctx) {
         <div class="hero-body">
           <p class="eyebrow">Klim van de maand</p>
           <h2>Nog geen route uitgelicht</h2>
-          <p class="hero-meta">Markeer een route bij <strong>Klimmen</strong> als klim van de maand.</p>
+          <p class="hero-meta">
+            Markeer een route bij <strong>Routes</strong> als klim van de maand, of laad
+            voorbeelddata via <strong>Klimmers</strong>.
+          </p>
         </div>
       </section>`;
     }

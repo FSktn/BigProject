@@ -1,7 +1,6 @@
-// De klimstaat: validatie, toevoegen, wijzigen, verwijderen en voorbeelddata.
+// Gegevens en acties voor klimmers, routes, pogingen, uitdagingen en competities.
 import { CONFIG, LOCATIES, STANDAARD_LOCATIE, circuitVan, locatieVan, maandVan, vandaagIso } from "./basis.js";
 
-// maakt een lege klimstaat
 export function maakStaat() {
   return {
     locatieId: STANDAARD_LOCATIE,
@@ -15,19 +14,16 @@ export function maakStaat() {
   };
 }
 
-// geeft een nieuw id
 function nieuweId(staat) {
   const id = staat.volgendeId;
   staat.volgendeId += 1;
   return id;
 }
 
-// kijkt of tekst een geldige datum is
 function isDatum(tekst) {
   return /^\d{4}-\d{2}-\d{2}$/.test(String(tekst ?? "")) && !Number.isNaN(new Date(`${tekst}T12:00:00`).getTime());
 }
 
-// controleert de naam en het circuit van een klimmer
 function controleerKlimmer(staat, gegevens, bestaandId = null) {
   const naam = String(gegevens.naam ?? "").trim();
   if (!naam) return { fout: "Vul een naam in." };
@@ -40,7 +36,6 @@ function controleerKlimmer(staat, gegevens, bestaandId = null) {
   return { naam };
 }
 
-// controleert een start- en einddatum
 function controleerPeriode(start, eind) {
   if (!isDatum(start) || !isDatum(eind)) {
     return { fout: "Vul een geldige start- en einddatum in." };
@@ -51,7 +46,6 @@ function controleerPeriode(start, eind) {
   return { start: String(start).slice(0, 10), eind: String(eind).slice(0, 10) };
 }
 
-// controleert de gegevens van een uitdaging
 function controleerUitdaging(staat, gegevens) {
   const titel = String(gegevens.titel ?? "").trim();
   if (!titel) return { fout: "Vul een titel in." };
@@ -71,7 +65,6 @@ function controleerUitdaging(staat, gegevens) {
   };
 }
 
-// controleert de gegevens van een competitie
 function controleerCompetitie(staat, gegevens) {
   const naam = String(gegevens.naam ?? "").trim();
   if (!naam) return { fout: "Vul een naam in." };
@@ -91,7 +84,6 @@ function controleerCompetitie(staat, gegevens) {
   };
 }
 
-// voegt een klimmer toe
 export function registreerKlimmer(staat, gegevens) {
   const controle = controleerKlimmer(staat, gegevens);
   if (controle.fout) return { ok: false, fout: controle.fout };
@@ -106,7 +98,6 @@ export function registreerKlimmer(staat, gegevens) {
   return { ok: true, klimmer };
 }
 
-// wijzigt een klimmer
 export function wijzigKlimmer(staat, id, gegevens) {
   const klimmer = vindKlimmer(staat, id);
   if (!klimmer) return { ok: false, fout: "Klimmer niet gevonden." };
@@ -120,7 +111,6 @@ export function wijzigKlimmer(staat, id, gegevens) {
   return { ok: true, klimmer };
 }
 
-// verwijdert een klimmer en zijn pogingen
 export function verwijderKlimmer(staat, id) {
   const klimmerId = Number(id);
   const index = staat.klimmers.findIndex((klimmer) => klimmer.id === klimmerId);
@@ -137,12 +127,10 @@ export function verwijderKlimmer(staat, id) {
   return true;
 }
 
-// zoekt een klimmer op id
 export function vindKlimmer(staat, id) {
   return staat.klimmers.find((klimmer) => klimmer.id === Number(id)) ?? null;
 }
 
-// controleert de gegevens van een route
 function controleerRoute(staat, gegevens, bestaandId = null) {
   const naam = String(gegevens.naam ?? "").trim();
   const graad = String(gegevens.graad ?? "").trim();
@@ -164,7 +152,6 @@ function controleerRoute(staat, gegevens, bestaandId = null) {
   return { naam, graad, locatieId };
 }
 
-// voegt een route toe
 export function voegKlimToe(staat, gegevens) {
   const controle = controleerRoute(staat, gegevens);
   if (controle.fout) return { ok: false, fout: controle.fout };
@@ -185,7 +172,6 @@ export function voegKlimToe(staat, gegevens) {
   return { ok: true, klim };
 }
 
-// wijzigt een route
 export function wijzigKlim(staat, id, gegevens) {
   const klim = vindKlim(staat, id);
   if (!klim) return { ok: false, fout: "Route niet gevonden." };
@@ -205,7 +191,6 @@ export function wijzigKlim(staat, id, gegevens) {
   return { ok: true, klim };
 }
 
-// verwijdert een route en de bijbehorende gegevens
 export function verwijderKlim(staat, id) {
   const klimId = Number(id);
   const index = staat.klimmen.findIndex((klim) => klim.id === klimId);
@@ -221,25 +206,26 @@ export function verwijderKlim(staat, id) {
   return true;
 }
 
-// zoekt een route op id
 export function vindKlim(staat, id) {
   return staat.klimmen.find((klim) => klim.id === Number(id)) ?? null;
 }
 
-// markeert een route als klim van de maand
 export function zetKlimVanDeMaand(staat, klimId, maand = maandVan()) {
-  for (const klim of staat.klimmen) {
-    if (klim.vanDeMaand === maand) klim.vanDeMaand = null;
-  }
-  if (klimId === null || klimId === undefined) return true;
+  const klim = klimId === null || klimId === undefined ? null : vindKlim(staat, klimId);
+  if (klimId !== null && klimId !== undefined && !klim) return false;
 
-  const klim = vindKlim(staat, klimId);
-  if (!klim) return false;
+  // Elke locatie heeft zijn eigen klim van de maand; alleen daar wordt de oude markering gewist.
+  const locatieId = klim?.locatieId ?? staat.locatieId ?? STANDAARD_LOCATIE;
+  for (const andere of staat.klimmen) {
+    const zelfdeLocatie = (andere.locatieId ?? STANDAARD_LOCATIE) === locatieId;
+    if (zelfdeLocatie && andere.vanDeMaand === maand) andere.vanDeMaand = null;
+  }
+
+  if (!klim) return true;
   klim.vanDeMaand = maand;
   return true;
 }
 
-// voegt een poging toe
 export function registreerPoging(staat, gegevens) {
   const klimmer = vindKlimmer(staat, gegevens.klimmerId);
   const klim = vindKlim(staat, gegevens.klimId);
@@ -268,7 +254,6 @@ export function registreerPoging(staat, gegevens) {
   return { ok: true, poging };
 }
 
-// verwijdert een poging
 export function verwijderPoging(staat, id) {
   const pogingId = Number(id);
   const index = staat.pogingen.findIndex((poging) => poging.id === pogingId);
@@ -277,7 +262,6 @@ export function verwijderPoging(staat, id) {
   return true;
 }
 
-// maakt een nieuwe uitdaging
 export function maakUitdaging(staat, gegevens) {
   const controle = controleerUitdaging(staat, gegevens);
   if (controle.fout) return { ok: false, fout: controle.fout };
@@ -287,7 +271,6 @@ export function maakUitdaging(staat, gegevens) {
   return { ok: true, uitdaging };
 }
 
-// wijzigt een uitdaging
 export function wijzigUitdaging(staat, id, gegevens) {
   const uitdaging = staat.uitdagingen.find((item) => item.id === Number(id));
   if (!uitdaging) return { ok: false, fout: "Uitdaging niet gevonden." };
@@ -299,7 +282,6 @@ export function wijzigUitdaging(staat, id, gegevens) {
   return { ok: true, uitdaging };
 }
 
-// verwijdert een uitdaging
 export function verwijderUitdaging(staat, id) {
   const uitdagingId = Number(id);
   const index = staat.uitdagingen.findIndex((uitdaging) => uitdaging.id === uitdagingId);
@@ -308,7 +290,6 @@ export function verwijderUitdaging(staat, id) {
   return true;
 }
 
-// maakt een nieuwe competitie
 export function maakCompetitie(staat, gegevens) {
   const controle = controleerCompetitie(staat, gegevens);
   if (controle.fout) return { ok: false, fout: controle.fout };
@@ -318,7 +299,6 @@ export function maakCompetitie(staat, gegevens) {
   return { ok: true, competitie };
 }
 
-// wijzigt een competitie
 export function wijzigCompetitie(staat, id, gegevens) {
   const competitie = staat.competities.find((item) => item.id === Number(id));
   if (!competitie) return { ok: false, fout: "Competitie niet gevonden." };
@@ -330,7 +310,6 @@ export function wijzigCompetitie(staat, id, gegevens) {
   return { ok: true, competitie };
 }
 
-// verwijdert een competitie
 export function verwijderCompetitie(staat, id) {
   const competitieId = Number(id);
   const index = staat.competities.findIndex((competitie) => competitie.id === competitieId);
@@ -339,7 +318,6 @@ export function verwijderCompetitie(staat, id) {
   return true;
 }
 
-// meldt een klimmer aan voor een competitie
 export function meldAanVoorCompetitie(staat, competitieId, klimmerId) {
   const competitie = staat.competities.find((item) => item.id === Number(competitieId));
   const klimmer = vindKlimmer(staat, klimmerId);
@@ -353,7 +331,6 @@ export function meldAanVoorCompetitie(staat, competitieId, klimmerId) {
   return { ok: true, competitie };
 }
 
-// meldt een klimmer af voor een competitie
 export function meldAfVanCompetitie(staat, competitieId, klimmerId) {
   const competitie = staat.competities.find((item) => item.id === Number(competitieId));
   if (!competitie) return false;
@@ -364,12 +341,10 @@ export function meldAfVanCompetitie(staat, competitieId, klimmerId) {
   return competitie.deelnemers.length !== voor;
 }
 
-// zoekt een competitie op id
 export function vindCompetitie(staat, id) {
   return staat.competities.find((competitie) => competitie.id === Number(id)) ?? null;
 }
 
-// zoekt het hoogste id en geeft het volgende vrije id
 function volgendeVrijeId(staat) {
   const ids = [
     ...staat.klimmers,
@@ -381,7 +356,6 @@ function volgendeVrijeId(staat) {
   return (ids.length ? Math.max(...ids) : 0) + 1;
 }
 
-// maakt een oude staat weer compleet
 export function normaliseerStaat(ruw) {
   const basis = maakStaat();
   if (!ruw || typeof ruw !== "object") return basis;
@@ -418,12 +392,9 @@ export function normaliseerStaat(ruw) {
   return staat;
 }
 
-// wist alle gegevens van de staat
 export function wisAlles(staat) {
   Object.assign(staat, maakStaat());
 }
-
-// Deterministische voorbeelddata voor demo's en tests.
 
 const DEMO_KLIMMERS = [
   ["Sanne de Vries", "rood"],
@@ -461,7 +432,6 @@ const DEMO_ROUTES = [
   ["Slab City", "6A", "geel", "Slab", "Mila", "Techniek boven kracht."],
 ];
 
-// vult de staat met voorbeelddata
 export function maakDemoData(staat, nu = new Date()) {
   if (staat.klimmers.length || staat.klimmen.length) return staat;
 
@@ -507,8 +477,11 @@ export function maakDemoData(staat, nu = new Date()) {
     });
   }
 
-  const maandKlim = staat.klimmen.find((klim) => klim.naam === "Chalk Dust") ?? staat.klimmen[0];
-  if (maandKlim) zetKlimVanDeMaand(staat, maandKlim.id, maandVan(vandaag));
+  // Eén klim van de maand per locatie, zodat elke hal een hero-kaart heeft.
+  for (const naam of ["Chalk Dust", "Midnight Oil", "Zwarte Magie"]) {
+    const maandKlim = staat.klimmen.find((klim) => klim.naam === naam);
+    if (maandKlim) zetKlimVanDeMaand(staat, maandKlim.id, maandVan(vandaag));
+  }
 
   const snelsteKlim = staat.klimmen.find((klim) => klim.naam === "Zonnebrand") ?? staat.klimmen[0];
   if (snelsteKlim) {

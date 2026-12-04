@@ -288,7 +288,9 @@ function CircuitLegenda({ circuits, waarde, telling, onChange }) {
 // maakt de lijst met routes
 function RouteLijst({ routes, circuits, geselecteerdId, onSelect }) {
   if (!routes.length) {
-    return html`<p className="neocity-leeg">Geen routes in dit circuit op deze locatie.</p>`;
+    return html`<p className="neocity-leeg">
+      Geen routes in dit circuit op deze locatie. Laad voorbeelddata via het tabblad Klimmers.
+    </p>`;
   }
 
   return html`
