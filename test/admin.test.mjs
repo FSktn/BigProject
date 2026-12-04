@@ -1,9 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { vatStaatSamen } from "../server/repositories/staat.js";
-import { valideerWachtwoordWijziging } from "../server/lib/validatie.js";
-import { isBeheerder } from "../server/middleware/auth.js";
+import { vatStaatSamen } from "../server/repositories.js";
+import { valideerWachtwoordWijziging, isBeheerder } from "../server/routes.js";
 
 test("vat een ontbrekende staat samen als leeg", () => {
   assert.deepEqual(vatStaatSamen(null), {

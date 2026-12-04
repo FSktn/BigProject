@@ -1,14 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { hashWachtwoord, controleerWachtwoord } from "../server/lib/wachtwoord.js";
 import {
+  hashWachtwoord,
+  controleerWachtwoord,
   valideerGebruikersnaam,
   valideerWachtwoord,
   valideerRegistratie,
   valideerStaat,
-} from "../server/lib/validatie.js";
-import { maakToken } from "../server/lib/tokens.js";
+  maakToken,
+} from "../server/routes.js";
 
 test("hasht een wachtwoord en kan het daarna verifiëren", async () => {
   const hash = await hashWachtwoord("geheim-wachtwoord");

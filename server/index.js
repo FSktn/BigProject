@@ -3,19 +3,23 @@ import cookieParser from "cookie-parser";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { SERVER_CONFIG } from "./config.js";
-import { wachtOpMysql, initialiseerSchema, sluitMysql } from "./db/mysql.js";
-import { verbindMongo, sluitMongo } from "./db/mongo.js";
-import { zoekGebruikerOpNaam, maakGebruiker } from "./repositories/gebruikers.js";
-import { hashWachtwoord } from "./lib/wachtwoord.js";
-import { laadSessie, isBeheerder } from "./middleware/auth.js";
-import { authRouter } from "./routes/auth.js";
-import { staatRouter } from "./routes/staat.js";
-import { adminRouter } from "./routes/admin.js";
+import { SERVER_CONFIG } from "./db.js";
+import { wachtOpMysql, initialiseerSchema, sluitMysql, verbindMongo, sluitMongo } from "./db.js";
+import { zoekGebruikerOpNaam, maakGebruiker } from "./repositories.js";
+import {
+  hashWachtwoord,
+  laadSessie,
+  isBeheerder,
+  authRouter,
+  staatRouter,
+  adminRouter,
+  dataRouter,
+} from "./routes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORTEL = path.resolve(__dirname, "..");
 
+// bouwt de express-app met routes en statische bestanden
 export function maakApp() {
   const app = express();
 
@@ -23,6 +27,7 @@ export function maakApp() {
   app.use(cookieParser());
 
   // Korte regel per verzoek, zodat je in de terminal ziet wat de browser doet.
+  // logt elk verzoek met de duur
   app.use((req, res, next) => {
     const start = Date.now();
     res.on("finish", () => {
@@ -32,13 +37,13 @@ export function maakApp() {
     next();
   });
 
-  app.use(laadSessie);
-
   app.get("/api/gezondheid", (req, res) => res.json({ ok: true }));
-  app.use("/api/auth", authRouter);
-  app.use("/api/staat", staatRouter);
-  app.use("/api/admin", adminRouter);
+  app.use("/api/auth", laadSessie, authRouter);
+  app.use("/api/staat", laadSessie, staatRouter);
+  app.use("/api/admin", laadSessie, adminRouter);
+  app.use("/api/data", laadSessie, dataRouter);
 
+  // geeft een json-fout terug voor onbekende api-paden
   app.use((req, res, next) => {
     if (req.path.startsWith("/api/")) {
       return res.status(404).json({ fout: "Onbekend eindpunt." });
@@ -56,22 +61,22 @@ export function maakApp() {
   app.use("/css", express.static(path.join(WORTEL, "css"), zonderCache));
   app.use("/src", express.static(path.join(WORTEL, "src"), zonderCache));
 
-  app.get(["/", "/index.html"], (req, res) => {
+  app.get(["/", "/index.html"], laadSessie, (req, res) => {
     if (!req.sessie) return res.redirect("/login.html");
     return stuurPagina(res, "index.html");
   });
 
-  app.get("/login.html", (req, res) => {
+  app.get("/login.html", laadSessie, (req, res) => {
     if (req.sessie) return res.redirect("/");
     return stuurPagina(res, "login.html");
   });
 
-  app.get("/admin-login.html", (req, res) => {
+  app.get("/admin-login.html", laadSessie, (req, res) => {
     if (isBeheerder(req.sessie)) return res.redirect("/admin.html");
     return stuurPagina(res, "admin-login.html");
   });
 
-  app.get("/admin.html", (req, res) => {
+  app.get("/admin.html", laadSessie, (req, res) => {
     if (!req.sessie) return res.redirect("/admin-login.html");
     if (!isBeheerder(req.sessie)) return res.redirect("/");
     return stuurPagina(res, "admin.html");
@@ -79,6 +84,7 @@ export function maakApp() {
 
   app.use((req, res) => res.status(404).type("text").send("Niet gevonden"));
 
+  // vangt onverwachte fouten op
   app.use((fout, req, res, next) => {
     console.error("[server] onverwachte fout:", fout);
     if (res.headersSent) return next(fout);
@@ -88,6 +94,7 @@ export function maakApp() {
   return app;
 }
 
+// maakt het standaard beheerdersaccount aan
 async function maakBeheerder() {
   const bestaand = await zoekGebruikerOpNaam(SERVER_CONFIG.seedAdmin.naam);
   if (bestaand) return;
@@ -100,6 +107,7 @@ async function maakBeheerder() {
   console.log(`[server] beheerdersaccount '${SERVER_CONFIG.seedAdmin.naam}' aangemaakt.`);
 }
 
+// start de databases en de webserver
 export async function start() {
   await wachtOpMysql();
   await initialiseerSchema();
