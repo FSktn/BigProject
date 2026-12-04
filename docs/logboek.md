@@ -1,71 +1,105 @@
-# Logboek - King of the Court
+# Logboek - Boulder Kingz
 
-Overzicht van de werkzaamheden per dag. Status: (done), (in progress) of (pending).
+Overzicht van de werkzaamheden per fase. Status: **(done)**, **(in progress)** of
+**(pending)**.
 
-## Fase 1 - Onderzoek
-
-| Datum | Activiteit | Resultaat | Status |
-| --- | --- | --- | --- |
-| 23-02-2026 | Briefing gelezen en links naar het spelformaat bekeken | Overzicht van de spelregels | (done) |
-| 24-02-2026 | Doelgroep en functionele eisen uitgewerkt | Concept functioneel ontwerp | (done) |
-| 25-02-2026 | Regel voor baanrotatie uitgewerkt: winnaar een baan op, verliezer een baan terug | Schema voor de rotatie | (done) |
-| 26-02-2026 | Technische keuzes gemaakt: statische webapp, geen server, localStorage | Concept technisch ontwerp | (done) |
-| 27-02-2026 | Planning in fasen opgesteld | Projectplan | (done) |
-
-## Fase 2 - Prototyping
+## Fase 1 - Onderzoek (2 t/m 8 november 2026)
 
 | Datum | Activiteit | Resultaat | Status |
 | --- | --- | --- | --- |
-| 02-03-2026 | Schermen geschetst: inschrijven, deelnemers, loting, spelen, schema, finale | Wireframes | (done) |
-| 04-03-2026 | Flow van inschrijving tot finale doorlopen | Feedback op de flow | (done) |
-| 06-03-2026 | Prototype gepresenteerd | Feedback van opdrachtgever verwerkt | (done) |
+| 2 nov | Briefing met Boulder Kingz doornemen | Doelen, doelgroep en scope vastgelegd | done |
+| 3 nov | Concurrentie en bestaande klimapps bekijken | Lijst met functies en aandachtspunten | done |
+| 4 nov | Functionele eisen opstellen | Must/should/could/won't | done |
+| 5 nov | Technische keuzes maken | Node.js, Express, MySQL, MongoDB, statische frontend | done |
+| 6 nov | Datasplitsing uitwerken | MySQL voor administratie, MongoDB voor de klimstaat | done |
+| 7 nov | Planning en risico's | Projectplan met 8 weken en maatregelen | done |
+| 8 nov | Projectplan afronden | [`projectplan.md`](projectplan.md) | done |
 
-## Fase 3 - Creatie
-
-| Datum | Activiteit | Resultaat | Status |
-| --- | --- | --- | --- |
-| 10-03-2026 | Projectstructuur en spelersmodel opgezet | Werkende basis en opslag | (done) |
-| 12-03-2026 | Loting gebouwd: groepen, teams en baanverdeling | Automatische loting | (done) |
-| 16-03-2026 | Wedstrijdschema en baanrotatie gebouwd | Werkende rotatie | (done) |
-| 19-03-2026 | Uitslagen, klassement en finale-bepaling toegevoegd | Complete competitie | (done) |
-| 24-03-2026 | Interface gebouwd voor alle schermen | Werkende app | (done) |
-| 27-03-2026 | Tests geschreven voor de kernlogica en de schermen | 22 groene tests | (done) |
-| 01-04-2026 | Uitgebreid getest met een volledig gevuld deelnemersveld | Bevindingen verwerkt | (done) |
-
-## Fase 4 - Implementatie
+## Fase 2 - Prototyping (9 t/m 15 november 2026)
 
 | Datum | Activiteit | Resultaat | Status |
 | --- | --- | --- | --- |
-| 07-04-2026 | App getest op een telefoonscherm en laatste punten opgelost | Eindproduct | (done) |
-| 09-04-2026 | Documentatie afgerond | Projectplan, ontwerp en logboek | (done) |
-| 10-04-2026 | Eindproduct gepresenteerd | Presentatie app | (done) |
+| 9 nov | Flow van login tot ranking uittekenen | Flowdiagram | done |
+| 10 nov | Wireframes Vandaag, Routes en Timer | Eerste schetsen | done |
+| 11 nov | Wireframes Ranking, Uitdagingen en Competities | Aanvulling | done |
+| 12 nov | Wireframes Klimmers, NeoCity en Beheer | Alle schermen gedekt | done |
+| 13 nov | Mobiele weergave controleren | Locatiekeuze en knoppen aangepast | done |
+| 14 nov | Feedback op het prototype verwerken | Aanpasformulier dichter bij de lijst | done |
+| 15 nov | Prototype afronden | [`prototype.md`](prototype.md) | done |
 
-## Fase 5 - Recap
+## Fase 3 - Creatie (16 november t/m 13 december 2026)
 
 | Datum | Activiteit | Resultaat | Status |
 | --- | --- | --- | --- |
-| 14-04-2026 | Teruggekeken op het project en verbeterpunten genoteerd | Evaluatieverslag | (in progress) |
-| 17-04-2026 | Feedback van docent en opdrachtgever verwerkt | Definitief evaluatieverslag | (pending) |
+| 16-18 nov | MySQL-schema ontwerpen | Tabellen, PK's, FK's en koppeltabellen in `server/db.js` | done |
+| 19-21 nov | MongoDB-staat en repositories | `haalStaat`, `bewaarStaat`, `wisStaat` | done |
+| 22-24 nov | Authenticatie en sessies | scrypt, tokens, httpOnly-cookie en middleware | done |
+| 25-27 nov | Kernlogica en validatie | `src/model.js` met tijd, ranking en opslag | done |
+| 28-30 nov | Schermen Vandaag, Routes en Timer | `src/views.js` en `src/app.js` | done |
+| 1-2 dec | Uitdagingen, competities en klimmers | Formulieren, standen en CRUD | done |
+| 3 dec | NeoCity en beheeromgeving | React/Three.js/GSAP en `admin.html` | done |
+| 3 dec | Rapportagequeries | Vier complexe SELECT-query's in `server/repositories.js` | done |
+| 4 dec | Tests en code-review | 50 tests, bugs gevonden en opgelost | done |
+| 4 dec | Kaart-tab toegevoegd | 2D-plattegrond in `src/views.js` | done |
+
+### Uitgevoerde werkzaamheden op 4 december
+
+- **Code compacter gemaakt** zonder functionaliteit te wijzigen:
+  `core.js`, `store.js`, `ranking.js` en `data.js` zijn samengevoegd tot
+  `src/model.js`; `auth-pages.js` en `admin.js` tot `src/pages.js`;
+  `server/config.js` naar `server/db.js`; `server/lib.js` naar
+  `server/routes.js`. Dubbele documentatie is verwijderd.
+- **Formulieren gerepareerd**: een verborgen `input name="id"` overschaduwde in
+  de browser `form.id`, waardoor submits niet werden uitgevoerd. Opgelost met
+  `form.getAttribute("id")`.
+- **Beheerquery gerepareerd**: `aangemaakt_op` vervangen door `created_at`, zodat
+  het beheeroverzicht ook op een verse database werkt.
+- **ID-collisie voorkomen**: bij oude staten wordt `volgendeId` nu berekend als
+  `max(opgegeven, hoogste id + 1)`.
+- **Oude competities robuust gemaakt**: `klimIds` en `deelnemers` worden
+  genormaliseerd en met `?? []` beschermd.
+- **Validatie uitgebreid**: `valideerStaat()` controleert nu `volgendeId`,
+  `lopendeTimer` en de id's van items.
+- **Soft-delete-filters** toegevoegd aan gebruikers- en sessiequeries.
+- **Sessiemiddleware** alleen op API- en pagina-routes gezet, niet op statische
+  bestanden.
+- **Tijdweergave** bij ISO-datums gerepareerd (`4 dec 10:30` in plaats van alleen
+  `4 dec`).
+- **NeoCity** ruimt de 3D-scene nu op bij het verlaten van de tab.
+- **Kaart-tab** toegevoegd: een 2D-plattegrond naast de bestaande 3D-hal.
+- **Beheertotalen** tellen alleen staten van niet-verwijderde gebruikers.
+
+## Fase 4 - Implementatie (14 t/m 20 december 2026) — gepland
+
+| Activiteit | Verwachte uitkomst | Status |
+| --- | --- | --- |
+| Testen op Chrome, Edge, Firefox en Safari | Testrapport per browser | pending |
+| Testen op laptop, MacBook, iPad en Android | Testrapport per device | pending |
+| Documentatie en README bijwerken | Opgeleverd product | pending |
+| Laatste gebruikersfeedback verwerken | Verbeterde versie | pending |
+
+## Fase 5 - Recap (21 t/m 27 december 2026) — gepland
+
+| Activiteit | Verwachte uitkomst | Status |
+| --- | --- | --- |
+| Evaluatieverslag schrijven | [`evaluatie.md`](evaluatie.md) | pending |
+| Verbetervoorstel uitwerken | Plan voor een volgende versie | pending |
+| Presentatie voorbereiden | Demo van de app | pending |
 
 ## Nawerk na de oplevering
 
-| Datum | Activiteit | Resultaat | Status |
-| --- | --- | --- | --- |
-| 03-11-2026 | Briefing naast de code gelegd en de finale-regel gecontroleerd | Finale gaat nu tussen de winnaars van baan 1 van elke groep | (done) |
-| 03-11-2026 | Overzicht van alle uitslagen per groep toegevoegd aan het scherm Spelen | Organisatie ziet alle uitslagen, niet alleen de lopende ronde | (done) |
-| 03-11-2026 | Prototype als wireframes vastgelegd in `docs/prototype.md` | Prototype-deliverable compleet | (done) |
-| 03-11-2026 | Evaluatieverslag geschreven in `docs/evaluatie.md` | Evaluatie-deliverable compleet | (done) |
-| 03-11-2026 | Loginpagina met registreren en inloggen gebouwd | Accounts werken, wachtwoorden worden gehasht | (done) |
-| 03-11-2026 | Datasplitsing doorgevoerd: MySQL voor accounts en sessies, MongoDB voor de toernooistand | Twee databases met elk een eigen verantwoordelijkheid | (done) |
-| 03-11-2026 | Express-server met sessiecontrole toegevoegd; servercode en `.env` niet meer publiek bereikbaar | API en pagina's zijn afgeschermd | (done) |
-| 03-11-2026 | Tests voor wachtwoordhashes, tokens en accountvalidatie toegevoegd | 31 groene tests | (done) |
-| 03-11-2026 | Aparte beheerderslogin en beheerpagina gebouwd, alleen bereikbaar met de rol `admin` | Beheeromgeving voor de organisatie | (done) |
-| 03-11-2026 | Overzicht van accounts, sessies en toernooien op de beheerpagina | Beheerder ziet in één scherm wat er speelt | (done) |
-| 03-11-2026 | Wachtwoord wijzigen en sessies beëindigen toegevoegd aan het beheer | Beheerder kan zijn eigen toegang beheren | (done) |
+Tijdens de laatste review zijn nog enkele verbeteringen doorgevoerd:
+
+- De documentatie is herschreven van het oude project naar Boulder Kingz.
+- De NeoCity-tab ruimt de Three.js-scene op bij het wisselen van tab.
+- De admin-totalen filteren staten van soft-deleted gebruikers.
+- De ontwikkelomgeving bouwt de SCSS nu ook bij `npm run dev`.
 
 ## Verbeterpunten voor een volgende versie
 
-- Pushmeldingen wanneer een speler bijna aan de beurt is.
-- Meerdere toernooien naast elkaar beheren.
-- Uitgebreidere statistieken per speler.
-- Wachtwoord vergeten en e-mailverificatie.
+- De NeoCity-bibliotheken lokaal bundelen, zodat de 3D-scene ook offline werkt.
+- De projectie naar MySQL asynchroon in een wachtrij zetten.
+- Een CSRF-token en rate limiting toevoegen.
+- E-mailverificatie en wachtwoord-vergeten implementeren.
+- Een CSV-export van het rapport toevoegen.
+- Meer end-to-end-tests voor de formulieren en de timer.
