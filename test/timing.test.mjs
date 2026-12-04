@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  CONFIG,
+  datumKort,
+  datumTijdKort,
   formatteerTijd,
   formatteerTijdKort,
   parseTijd,
@@ -10,8 +13,7 @@ import {
   stopTimer,
   lopendeTijd,
   isDubbelklik,
-} from "../src/timing.js";
-import { CONFIG } from "../src/config.js";
+} from "../src/model.js";
 
 test("formatteert een tijd als m:ss.cc", () => {
   assert.equal(formatteerTijd(64370), "1:04.37");
@@ -75,4 +77,10 @@ test("herkent een dubbelklik binnen de drempel", () => {
   assert.equal(isDubbelklik(0, 100, 450), false, "geen eerdere druk");
   assert.equal(isDubbelklik(1000, 1200, 450), true);
   assert.equal(isDubbelklik(1000, 2000, 450), false);
+});
+
+test("toont de tijd bij een volledige ISO-datum", () => {
+  assert.match(datumTijdKort("2026-12-04T10:30:00.000Z"), /\d{2}:\d{2}$/);
+  assert.equal(datumTijdKort("2026-12-04"), "4 dec");
+  assert.equal(datumKort("2026-12-04T10:30:00.000Z"), "4 dec");
 });

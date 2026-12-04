@@ -1070,9 +1070,89 @@ p.koning {
     flex: 0 0 auto;
 }
 
+/* ---------- Locatiekeuze en bewerkacties ---------- */
+
+.locatie-keuze {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 6px 10px 6px 12px;
+    border: 1px solid rgba(245, 242, 234, 0.24);
+    border-radius: 999px;
+    background: rgba(245, 242, 234, 0.07);
+}
+
+.locatie-keuze > span {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 234, 0.62);
+}
+
+.locatie-keuze select {
+    max-width: 190px;
+    padding: 4px 26px 4px 8px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(16, 36, 29, 0.55);
+    color: #fbf9f2;
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.locatie-keuze select option {
+    color: var(--ink);
+    background: var(--surface);
+}
+
+.cel-acties {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.route-keuze .check small {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* ---------- Rapportage uit MySQL ---------- */
+
+.rapport-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    margin-top: 18px;
+}
+
+.rapport-blok h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.rapport-blok .hint {
+    margin: 0 0 10px;
+}
+
+.tabel-scroll {
+    overflow-x: auto;
+}
+
 @media (max-width: 640px) {
     .kop {
         flex-wrap: wrap;
+    }
+
+    .locatie-keuze {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
     }
 
     .account {
@@ -1094,4 +1174,146 @@ p.koning {
     .wachtwoord-form button[type="submit"] {
         width: 100%;
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* Kaart                                                               */
+/* ------------------------------------------------------------------ */
+
+.kaart-wrap {
+    margin: 16px 0 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+        linear-gradient(180deg, rgba(201, 239, 95, 0.1), transparent 45%),
+        var(--paper);
+    overflow-x: auto;
+}
+
+.kaart-svg {
+    display: block;
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+}
+
+.kaart-vloer {
+    fill: #fbfaf4;
+    stroke: var(--line-strong);
+    stroke-width: 2;
+}
+
+.kaart-wand {
+    stroke: var(--green-dark);
+    stroke-width: 10;
+    stroke-linecap: round;
+    opacity: 0.82;
+}
+
+.kaart-wand-label {
+    fill: var(--muted);
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kaart-noord {
+    fill: var(--green);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    opacity: 0.55;
+}
+
+.kaart-route {
+    cursor: pointer;
+}
+
+.kaart-route rect {
+    transition: filter 140ms var(--ease);
+}
+
+.kaart-route:hover rect,
+.kaart-route:focus-visible rect {
+    filter: brightness(1.12);
+}
+
+.kaart-route:focus-visible {
+    outline: none;
+}
+
+.kaart-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 6px 0 16px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.kaart-legenda-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.kaart-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(16, 36, 29, 0.08);
+}
+
+.kaart-lijst {
+    display: grid;
+    gap: 14px;
+}
+
+.kaart-groep h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+
+.kaart-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.kaart-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--c, var(--green));
+    color: var(--ct, #fff);
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: filter 140ms var(--ease);
+}
+
+.kaart-chip em {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-style: normal;
+    opacity: 0.8;
+}
+
+.kaart-chip:hover {
+    filter: brightness(1.08);
+}
+
+.kaart-chip:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }

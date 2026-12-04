@@ -6,7 +6,7 @@ import {
   registreerKlimmer,
   voegKlimToe,
   registreerPoging,
-} from "../src/store.js";
+} from "../src/model.js";
 import {
   besteTijd,
   persoonlijkRecord,
@@ -16,7 +16,7 @@ import {
   recordsPerKlim,
   circuitTelling,
   statistieken,
-} from "../src/ranking.js";
+} from "../src/model.js";
 
 function bouwState() {
   const staat = maakStaat();

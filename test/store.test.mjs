@@ -9,7 +9,7 @@ import {
   maakUitdaging,
   zetKlimVanDeMaand,
   wisAlles,
-} from "../src/store.js";
+} from "../src/model.js";
 
 function metRoute() {
   const staat = maakStaat();
